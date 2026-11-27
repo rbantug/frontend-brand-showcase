@@ -167,7 +167,9 @@ Do not add these features unless explicitly requested.
 
 - `/workspace/AGENTS.md` — mandatory agent instructions.
 - `/workspace/docs/project-specification.md` — complete project specification.
-- `/workspace/docs/implementation-backlog.md` — implementation tickets.
-- `/workspace/docs/pi-workflow.md` — Pi workflow.
+- `/workspace/docs/implementation-backlog.md` — implementation tickets (context only: dependencies, related tickets, and architectural intent).
+- `/workspace/docs/opencode-workflow.md` — OpenCode development workflow.
+
+OpenCode is the primary and sole coding agent for implementation tasks. It may read the implementation backlog for context, but the Jira ticket explicitly assigned by the user is the authoritative scope for the current task.
 
 When instructions conflict, follow `AGENTS.md` and the explicit authorization for the current ticket. Do not silently change established project decisions.

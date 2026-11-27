@@ -1,8 +1,10 @@
 # Cacao Atelier — Implementation Backlog
 
-**Purpose:** Task-level handoff for Pi coding agent and Gemma 4  
+**Purpose:** Task-level backlog for implementation tickets  
 **Status:** Ready for technical review  
 **Reference:** Project Specification v1.0
+
+OpenCode is the primary and sole coding agent for implementation tasks. It may read this backlog for context: ticket dependencies, related tickets, and architectural intent. The Jira ticket explicitly assigned by the user is the authoritative scope; do not implement backlog items that have not been assigned.
 
 ## Instructions for coding agents
 
@@ -754,17 +756,18 @@ The project is considered complete when:
 - Responsive and browser tests pass.
 - Website is successfully deployed to GitHub Pages.
 
-# Agent handoff protocol
+# OpenCode task protocol
 
-Pi is responsible for coordinating implementation and delegating appropriately to Gemma 4.
+OpenCode implements the ticket explicitly assigned by the user. The user reviews the result and performs Git commits.
 
-For each ticket:
+For each assigned ticket:
 1. Review its objective, dependencies and acceptance criteria.
-2. Inspect existing project files before changing anything.
+2. Inspect existing project files and relevant project documentation before changing anything.
 3. Identify the smallest implementation approach.
 4. Implement only the assigned scope.
 5. Run relevant verification.
 6. Report changed files and test results.
 7. Record unresolved issues before proceeding.
+8. Do not stage or commit changes.
 
-Do not implement the entire backlog in one operation. Work incrementally and verify each completed task.
+Do not implement the entire backlog in one operation. Work on the assigned ticket incrementally and verify it before reporting completion.

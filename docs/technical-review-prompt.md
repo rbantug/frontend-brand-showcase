@@ -27,7 +27,7 @@ Do not reopen decisions that are already settled without providing a concrete te
 Check:
 - Whether every requirement has corresponding implementation tasks.
 - Whether task dependencies are correct.
-- Whether tasks are small enough for Gemma 4.
+- Whether each ticket is small enough to be implemented as a single focused task.
 - Whether acceptance criteria are testable.
 - Whether testing is included at the appropriate stages.
 - Whether any tasks are missing or duplicated.
@@ -55,7 +55,7 @@ Each batch should contain:
 - Expected deliverables.
 - Verification requirements.
 
-Gemma 4 should receive one manageable task at a time, not an entire subsystem.
+OpenCode should receive one manageable task at a time, not an entire subsystem.
 
 ### 5. Report your findings
 

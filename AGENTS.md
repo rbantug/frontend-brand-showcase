@@ -10,6 +10,9 @@ The authoritative project requirements and decisions are documented in:
 
 - `docs/project-specification.md`
 - `docs/implementation-backlog.md`
+- `docs/opencode-workflow.md`
+
+OpenCode is the primary and sole coding agent for implementation tasks. OpenCode may read `docs/implementation-backlog.md` for context: ticket dependencies, related tickets, and architectural intent. The backlog is a reference, not a work queue. The Jira ticket explicitly assigned by the user is the authoritative scope for the current task.
 
 Refer to these documents when the assigned task requires additional project context. Do not unnecessarily reread all documentation for every ticket.
 
@@ -52,14 +55,14 @@ Follow the established folder structure in the project specification.
 
 For every assigned ticket:
 
-1. Read the ticket and its acceptance criteria.
-2. Inspect the existing code relevant to the task.
+1. Read the assigned Jira ticket and its acceptance criteria.
+2. Inspect the relevant project documentation and existing code.
 3. Identify the files that need to be created or modified.
 4. Implement only the requested scope.
 5. Run the relevant checks and tests.
 6. Report the outcome.
 
-Do not independently select or start another ticket.
+The assigned Jira ticket is the authoritative scope. Do not independently select or start another ticket, implement unrelated backlog items, or expand scope without explicit authorization.
 
 ## 5. File and Dependency Safety
 
@@ -72,6 +75,7 @@ Do not independently select or start another ticket.
 - Do not modify Git history, reset branches, or discard user changes.
 - Do not create additional documentation or configuration files unless required by the assigned ticket.
 - Ask for approval before making changes outside the assigned scope.
+- Do not stage or commit changes. The user reviews implementation results and performs Git commits.
 
 Creating or modifying files explicitly required by an assigned ticket is permitted.
 
@@ -92,6 +96,7 @@ Creating or modifying files explicitly required by an assigned ticket is permitt
 - Run linting when applicable.
 - Do not claim tests passed unless they were actually executed.
 - Report any failed checks and unresolved issues.
+- For acceptance verification, evaluate each criterion from the assigned ticket individually and distinguish PASS, FAIL, and UNVERIFIED results with supporting evidence. Do not report an unverified criterion as passed.
 - Do not modify tests merely to make an implementation pass without understanding the failure.
 
 ## 8. Completion Report
@@ -131,4 +136,4 @@ Rules:
 - Add a commit body when additional implementation context is useful.
 - Create one commit after each ticket has been implemented, reviewed, and verified.
 - Never commit incomplete work.
-- Never create commits without explicit user authorization.
+- OpenCode must never stage or commit changes. The user reviews implementation results and performs all Git commits.
