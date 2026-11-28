@@ -4,6 +4,7 @@ import { usePageMetadata } from '@/composables/usePageMetadata'
 usePageMetadata({
   title: 'Creations',
   description: 'Explore the Cacao Atelier collection of six experimental chocolate creations.',
+  path: '/creations',
 })
 </script>
 

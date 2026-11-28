@@ -5,6 +5,7 @@ usePageMetadata({
   title: 'Contact',
   description:
     'Contact Cacao Atelier about creations, gifting and special occasions, or collaborations.',
+  path: '/contact',
 })
 </script>
 

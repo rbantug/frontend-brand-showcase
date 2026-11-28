@@ -4,6 +4,7 @@ import { usePageMetadata } from '@/composables/usePageMetadata'
 usePageMetadata({
   title: 'Privacy',
   description: 'How Cacao Atelier handles information collected through this website.',
+  path: '/privacy',
 })
 </script>
 

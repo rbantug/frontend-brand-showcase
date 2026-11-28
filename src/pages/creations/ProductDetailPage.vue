@@ -15,6 +15,8 @@ const product = computed(() => {
 usePageMetadata({
   title: () => product.value?.name ?? 'Creation not found',
   description: () => product.value?.description ?? 'This creation could not be found.',
+  path: () => `/creations/${product.value?.slug}`,
+  noIndex: () => !product.value,
 })
 </script>
 
