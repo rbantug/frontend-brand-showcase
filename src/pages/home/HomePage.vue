@@ -1,4 +1,11 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { usePageMetadata } from '@/composables/usePageMetadata'
+
+usePageMetadata({
+  title: 'Home',
+  description: 'Experimental chocolate bonbons and unexpected flavor pairings from Cacao Atelier.',
+})
+</script>
 
 <template>
   <div>Homepage</div>
