@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
 import { usePageMetadata } from '@/composables/usePageMetadata'
+import { useStructuredData } from '@/composables/useStructuredData'
 import { getProductBySlug } from '@/data/products'
 
 const route = useRoute()
@@ -18,6 +19,8 @@ usePageMetadata({
   path: () => `/creations/${product.value?.slug}`,
   noIndex: () => !product.value,
 })
+
+useStructuredData({ product: () => product.value })
 </script>
 
 <template>
