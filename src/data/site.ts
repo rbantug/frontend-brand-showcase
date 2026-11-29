@@ -1,15 +1,10 @@
-/**
- * Reserved placeholder domain used when no production URL is configured.
- * This is a development-only value and is not the website's production domain.
- */
-const developmentPlaceholderUrl = 'https://example.com'
+import { normalizeSiteUrl } from './seoFiles'
+
+export { normalizeSiteUrl } from './seoFiles'
 
 export const siteName = 'Cacao Atelier'
 
-const configuredUrl = import.meta.env.VITE_SITE_URL?.trim()
-
-// Trailing slashes are removed so paths can be joined with exactly one slash.
-export const siteUrl = (configuredUrl || developmentPlaceholderUrl).replace(/\/+$/, '')
+export const siteUrl = normalizeSiteUrl(import.meta.env.VITE_SITE_URL)
 
 /**
  * Join the configured site URL with a site-relative path using exactly one slash.
