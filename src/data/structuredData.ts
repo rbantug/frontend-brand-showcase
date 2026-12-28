@@ -35,7 +35,7 @@ export function createProductJsonLd(
     '@context': schemaContext,
     '@type': 'Product',
     name: product.name,
-    description: product.description,
+    description: product.descriptor,
     url: absoluteUrl(rawSiteUrl, `/creations/${product.slug}`),
     brand: { '@type': 'Brand', name: siteName },
   }
