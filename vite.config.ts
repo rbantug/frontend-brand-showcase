@@ -8,7 +8,7 @@ import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import type {} from 'vite-ssg'
 import { createRobotsTxt, createSitemapXml } from './src/data/seoFiles.ts'
-import { products } from './src/data/products.ts'
+import { productSlugs } from './src/data/productSlugs.ts'
 
 // Resolve the same VITE_SITE_URL used by SEO-02 in Node scope (not import.meta.env).
 const env = loadEnv(process.env.MODE ?? 'production', process.cwd(), 'VITE_')
@@ -57,7 +57,7 @@ export default defineConfig({
       return [
         ...new Set([
           ...paths.filter((path) => !path.includes(':') && !path.includes('*')),
-          ...products.map((product) => `/creations/${product.slug}`),
+          ...productSlugs.map((slug) => `/creations/${slug}`),
         ]),
       ]
     },

@@ -1,4 +1,4 @@
-import { products } from './products.ts'
+import { productSlugs } from './productSlugs.ts'
 
 /**
  * Public, indexable site-relative paths in deterministic order.
@@ -14,7 +14,7 @@ export function getIndexablePaths(): string[] {
       '/creations',
       '/contact',
       '/privacy',
-      ...products.map((product) => `/creations/${product.slug}`),
+      ...productSlugs.map((slug) => `/creations/${slug}`),
     ]),
   ]
 }

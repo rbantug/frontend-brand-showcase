@@ -66,7 +66,7 @@ describe('createProductJsonLd', () => {
       expect(data['@context']).toBe('https://schema.org')
       expect(data['@type']).toBe('Product')
       expect(data.name).toBe(product.name)
-      expect(data.description).toBe(product.description)
+      expect(data.description).toBe(product.descriptor)
       expect(data.url).toBe(`https://cacao.example/creations/${product.slug}`)
       expect(data.brand).toEqual({ '@type': 'Brand', name: siteName })
     }

@@ -1,84 +1,196 @@
+import type { ProductSlug } from './productSlugs.ts'
+import citrusEmberAdditional from '../assets/images/creations/05-citrus-ember/citrus-ember-additional.avif'
+import citrusEmberMacro from '../assets/images/creations/05-citrus-ember/citrus-ember-macro.avif'
+import citrusEmberMain from '../assets/images/creations/05-citrus-ember/citrus-ember-1.avif'
+import matchaSesameAdditional from '../assets/images/creations/04-matcha-sesame/matcha-sesame-additional.avif'
+import matchaSesameMacro from '../assets/images/creations/04-matcha-sesame/matcha-sesame-macro.avif'
+import matchaSesameMain from '../assets/images/creations/04-matcha-sesame/matcha-sesame-2.avif'
+import passionfruitCaramelAdditional from '../assets/images/creations/03-passionfruit-caramel/passionfruit-caramel-additional.avif'
+import passionfruitCaramelMacro from '../assets/images/creations/03-passionfruit-caramel/passionfruit-caramel-macro.avif'
+import passionfruitCaramelMain from '../assets/images/creations/03-passionfruit-caramel/passionfruit-caramel-4.avif'
+import pistachioRoseAdditional from '../assets/images/creations/02-pistachio-rose/pistachio-rose-additional.avif'
+import pistachioRoseMacro from '../assets/images/creations/02-pistachio-rose/pistachio-rose-macro.avif'
+import pistachioRoseMain from '../assets/images/creations/02-pistachio-rose/pistachio-rose-5.avif'
+import raspberryNoirAdditional from '../assets/images/creations/01-raspberry-noir/raspberry-noir-1-additional.avif'
+import raspberryNoirMacro from '../assets/images/creations/01-raspberry-noir/raspberry-noir-1-macro.avif'
+import raspberryNoirMain from '../assets/images/creations/01-raspberry-noir/raspberry-noir-1.avif'
+import smokedTeaCaramelAdditional from '../assets/images/creations/06-smoked-tea-caramel/smoked-tea-caramel-additional.avif'
+import smokedTeaCaramelMacro from '../assets/images/creations/06-smoked-tea-caramel/smoked-tea-caramel-macro.avif'
+import smokedTeaCaramelMain from '../assets/images/creations/06-smoked-tea-caramel/smoked-tea-caramel-1.avif'
+
 export interface ProductImage {
   src: string
   alt: string
 }
 
+export interface ProductImages {
+  main: ProductImage
+  additional: ProductImage
+  macro: ProductImage
+}
+
 export interface Product {
-  slug: string
+  slug: ProductSlug
   name: string
-  description: string
-  flavorCombination: string
-  image: ProductImage
+  descriptor: string
+  detailedDescription: string
+  tastingNotes: string[]
+  images: ProductImages
   has3D: boolean
   modelPath?: string
+  posterPath?: string
+}
+
+/**
+ * Shipped final 3D assets (owner decision, 2026-12-28): one shared GLB + PNG
+ * poster pair serves both 3D flavours. Flavour-specific files can replace
+ * these per product without changing the viewer.
+ */
+export const product3DAssets = {
+  modelPath: '/3d/toon_cat_free.glb',
+  posterPath: '/3d/rubber-duck.webp',
 }
 
 export const products: Product[] = [
   {
     slug: 'raspberry-noir',
     name: 'Raspberry Noir',
-    description: 'Bright raspberry meets deep dark chocolate — the unexpected is worth tasting.',
-    flavorCombination: 'Raspberry and dark chocolate',
-    image: {
-      src: 'src/assets/images/products/raspberry-noir.jpg',
-      alt: 'Raspberry Noir creation with raspberry and dark chocolate',
+    descriptor: 'Tart raspberry meets the deep, rich intensity of dark chocolate.',
+    detailedDescription:
+      'A study in contrast. The brightness of raspberry meets the depth of dark chocolate — vivid, tart fruit folded into a rich, enveloping base. Each piece is conceived as a moment of tension between sharpness and smoothness, finishing with a lingering berry warmth that invites a second taste.',
+    tastingNotes: ['Dark chocolate', 'Raspberry', 'Tart', 'Rich', 'Lingering berry warmth'],
+    images: {
+      main: {
+        src: raspberryNoirMain,
+        alt: 'Cracked dark chocolate sphere revealing glossy red raspberry filling, a fresh raspberry beside it',
+      },
+      additional: {
+        src: raspberryNoirAdditional,
+        alt: 'Top-down view of two dark chocolate spheres, one cracked open to red filling, surrounded by fresh raspberries',
+      },
+      macro: {
+        src: raspberryNoirMacro,
+        alt: 'Close-up of glossy red raspberry filling with seeds, oozing from cracked dark chocolate',
+      },
     },
     has3D: true,
-    modelPath: '/models/products/raspberry-noir.glb',
+    modelPath: product3DAssets.modelPath,
+    posterPath: product3DAssets.posterPath,
   },
   {
     slug: 'pistachio-rose',
     name: 'Pistachio Rose',
-    description: 'Nutty pistachio and delicate rose form an unexpectedly elegant pairing.',
-    flavorCombination: 'Pistachio and rose',
-    image: {
-      src: 'src/assets/images/products/pistachio-rose.jpg',
-      alt: 'Pistachio Rose creation with pistachio and rose',
+    descriptor: 'Delicate rose notes blend with the buttery richness of pistachio.',
+    detailedDescription:
+      'Softness, layered. The gentle roundness of pistachio meets the delicate perfume of rose — a quiet pairing that unfolds slowly rather than announcing itself. Buttery and smooth at first taste, finishing with a faint floral echo.',
+    tastingNotes: ['Pistachio', 'Rose', 'Buttery', 'Delicate floral', 'Smooth'],
+    images: {
+      main: {
+        src: pistachioRoseMain,
+        alt: 'Cluster of dark chocolate pieces with one halved to show pale green filling, pistachios and rose petals scattered beside',
+      },
+      additional: {
+        src: pistachioRoseAdditional,
+        alt: 'Top-down view of dark chocolate pieces with one halved to show pale green filling, pistachios and rose petals beside',
+      },
+      macro: {
+        src: pistachioRoseMacro,
+        alt: 'Close-up of smooth pale green filling with chopped pistachio pieces, a rose petal at the edge',
+      },
     },
     has3D: false,
   },
   {
-    slug: 'passion-fruit-caramel',
+    slug: 'passionfruit-caramel',
     name: 'Passion Fruit Caramel',
-    description: 'Tangy passion fruit and sweet caramel collide in a bright, unexpected contrast.',
-    flavorCombination: 'Passion fruit and caramel',
-    image: {
-      src: 'src/assets/images/products/passion-fruit-caramel.jpg',
-      alt: 'Passion Fruit Caramel creation with passion fruit and caramel',
+    descriptor: 'Bright, tangy passion fruit meets smooth, golden caramel.',
+    detailedDescription:
+      'Sunshine, softened. Vivid passion fruit brings a bright, tangy sparkle that melts into smooth, golden caramel. The contrast is immediate — lively fruit giving way to mellow sweetness — leaving a warm, golden finish.',
+    tastingNotes: ['Passion Fruit', 'Caramel', 'Bright', 'Tangy', 'Golden'],
+    images: {
+      main: {
+        src: passionfruitCaramelMain,
+        alt: 'Halved faceted dark chocolate dome with golden passion fruit filling, beside a halved passion fruit and a caramel ribbon',
+      },
+      additional: {
+        src: passionfruitCaramelAdditional,
+        alt: 'Top-down view of faceted dark chocolate domes on gold, one halved to show golden filling, a caramel ribbon across',
+      },
+      macro: {
+        src: passionfruitCaramelMacro,
+        alt: 'Close-up of golden passion fruit filling with dark seeds, dripping from cracked dark chocolate',
+      },
     },
     has3D: false,
   },
   {
     slug: 'matcha-sesame',
     name: 'Matcha Sesame',
-    description: 'Earthy matcha and toasted sesame come together in a quietly unexpected pairing.',
-    flavorCombination: 'Matcha and toasted sesame',
-    image: {
-      src: 'src/assets/images/products/matcha-sesame.jpg',
-      alt: 'Matcha Sesame creation with matcha and toasted sesame',
+    descriptor: 'Earthy matcha meets the warm, nutty depth of toasted sesame.',
+    detailedDescription:
+      'Earth and warmth. Green matcha lends a calm, earthy depth, while toasted sesame adds a warm, nutty roundness beneath. The pairing is grounded and gentle — vegetal notes softened by toasted richness, finishing in quiet balance.',
+    tastingNotes: ['Matcha', 'Toasted Sesame', 'Earthy', 'Nutty', 'Warm'],
+    images: {
+      main: {
+        src: matchaSesameMain,
+        alt: 'Halved dark chocolate showing green filling over a crumbly base, whole coated pieces behind',
+      },
+      additional: {
+        src: matchaSesameAdditional,
+        alt: 'Top-down view of three coated chocolate pieces, one halved to reveal green filling',
+      },
+      macro: {
+        src: matchaSesameMacro,
+        alt: 'Close-up of green filling and sesame-crumb base inside dark chocolate',
+      },
     },
     has3D: false,
   },
   {
     slug: 'citrus-ember',
     name: 'Citrus Ember',
-    description: 'Chili, citrus and dark chocolate spark a fiery, unexpected contrast.',
-    flavorCombination: 'Chili, citrus and dark chocolate',
-    image: {
-      src: 'src/assets/images/products/citrus-ember.jpg',
-      alt: 'Citrus Ember creation with chili, citrus and dark chocolate',
+    descriptor: 'Bright citrus and a subtle hint of heat unfold against rich dark chocolate.',
+    detailedDescription:
+      'Light, then warmth. Bright citrus cuts through rich dark chocolate with an immediate, refreshing clarity — and underneath, a subtle hint of heat slowly unfolds. Sparkling at first, lingering with a gentle ember glow.',
+    tastingNotes: ['Citrus', 'Dark Chocolate', 'Bright', 'Hint of Heat', 'Warming Finish'],
+    images: {
+      main: {
+        src: citrusEmberMain,
+        alt: 'Halved dark chocolate with golden citrus filling, orange peel curls behind it',
+      },
+      additional: {
+        src: citrusEmberAdditional,
+        alt: 'Top-down view of dark chocolate pieces with one halved to show golden filling, orange peel curls scattered above',
+      },
+      macro: {
+        src: citrusEmberMacro,
+        alt: 'Close-up of golden citrus filling flecked with zest inside dark chocolate',
+      },
     },
     has3D: true,
-    modelPath: '/models/products/citrus-ember.glb',
+    modelPath: product3DAssets.modelPath,
+    posterPath: product3DAssets.posterPath,
   },
   {
     slug: 'smoked-tea-caramel',
     name: 'Smoked Tea Caramel',
-    description: 'Smoked tea and salted caramel weave a deep, unexpectedly smoky sweetness.',
-    flavorCombination: 'Smoked tea and salted caramel',
-    image: {
-      src: 'src/assets/images/products/smoked-tea-caramel.jpg',
-      alt: 'Smoked Tea Caramel creation with smoked tea and salted caramel',
+    descriptor: 'Delicate smoky tea notes intertwine with the deep sweetness of salted caramel.',
+    detailedDescription:
+      'Smoke and sweetness. Delicate smoky tea twists through the deep sweetness of salted caramel — dark, mellow and quietly complex. Each taste moves from gentle smoke to rounded caramel warmth, lingering like the last sip of tea.',
+    tastingNotes: ['Smoked Tea', 'Salted Caramel', 'Smoky', 'Deep', 'Mellow'],
+    images: {
+      main: {
+        src: smokedTeaCaramelMain,
+        alt: 'Halved square of dark chocolate with flowing caramel filling, loose tea leaves scattered on wood',
+      },
+      additional: {
+        src: smokedTeaCaramelAdditional,
+        alt: 'Top-down view of square dark chocolate pieces, one broken to show caramel, loose tea leaves scattered',
+      },
+      macro: {
+        src: smokedTeaCaramelMacro,
+        alt: 'Close-up of smooth caramel filling inside dark chocolate, loose tea leaves below',
+      },
     },
     has3D: false,
   },
