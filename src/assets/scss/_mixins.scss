@@ -1,0 +1,15 @@
+// Shared mixins — interactive states per master handoff §4.
+
+@mixin focus-ring($color) {
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: 2px;
+  }
+}
+
+@mixin text-link-hover($color) {
+  &:hover {
+    color: $color;
+    text-decoration: underline;
+  }
+}

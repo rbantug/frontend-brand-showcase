@@ -1,4 +1,4 @@
-import type { RouteRecordRaw, Router } from 'vue-router'
+import type { RouteRecordRaw } from 'vue-router'
 
 import CreationsPage from '@/pages/creations/CreationsPage.vue'
 import ProductDetailPage from '@/pages/creations/ProductDetailPage.vue'
@@ -13,14 +13,12 @@ const routes: RouteRecordRaw[] = [
   { path: '/creations/:slug', name: 'product-detail', component: ProductDetailPage },
   { path: '/contact', name: 'contact', component: ContactPage },
   { path: '/privacy', name: 'privacy', component: PrivacyPage },
-  { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundPage },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'not-found',
+    component: NotFoundPage,
+    meta: { isNotFound: true },
+  },
 ]
 
-interface Param {
-  router: Router
-}
-
-function vueRouter({ router }: Param) {
-}
-
-export { routes, vueRouter }
+export { routes }

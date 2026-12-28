@@ -62,7 +62,7 @@ describe('App', () => {
       const brand = wrapper.find('header a')
 
       expect(brand.attributes('href')).toBe('/')
-      expect(brand.text()).toBe('Cacao Atelier')
+      expect(brand.attributes('aria-label')).toBe('Cacao Atelier')
     })
 
     it('renders primary navigation from the shared configuration', () => {

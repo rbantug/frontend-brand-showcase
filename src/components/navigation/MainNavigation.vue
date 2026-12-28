@@ -17,7 +17,10 @@ const primaryItems = navigationItems.filter((item) => item.section === 'primary'
 </template>
 
 <style scoped lang="scss">
+@use '../../assets/scss/mixins' as mixins;
+
 .main-navigation {
+  display: none;
   min-width: 0;
 }
 
@@ -25,37 +28,44 @@ const primaryItems = navigationItems.filter((item) => item.section === 'primary'
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 1rem;
+  gap: 0.25rem 1.5rem;
   list-style: none;
 }
 
 .main-navigation__link {
-  display: inline-block;
-  padding: 0.5rem 0.25rem;
-  border-radius: 0.25rem;
-  color: #4a3124;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0.125rem 0.5rem;
+  color: inherit;
+  font-weight: 500;
   text-decoration: none;
 
-  &:hover,
-  &:focus-visible {
-    color: #8c3b2e;
+  @include mixins.focus-ring(var(--header-focus, #3b2417));
+
+  &:hover {
+    color: var(--header-link-hover, #9e5a38);
     text-decoration: underline;
   }
 }
 
 @media (min-width: 48em) {
-  .main-navigation__list {
-    gap: 0.5rem 1.5rem;
+  .main-navigation {
+    display: block;
   }
 
   .main-navigation__link {
-    padding-inline: 0.5rem;
+    font-size: 1rem;
   }
 }
 
 @media (min-width: 64em) {
   .main-navigation__list {
-    gap: 0.5rem 2rem;
+    gap: 0.25rem 2rem;
+  }
+
+  .main-navigation__link {
+    font-size: 1.125rem;
   }
 }
 </style>

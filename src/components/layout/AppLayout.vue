@@ -1,24 +1,35 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+
 import SiteFooter from '@/components/layout/SiteFooter.vue'
 import SiteHeader from '@/components/layout/SiteHeader.vue'
+
+const route = useRoute()
+
+const isNotFound = computed(() => route?.name === 'not-found' || route?.meta?.isNotFound === true)
 </script>
 
 <template>
   <div class="app-layout">
     <a class="app-layout__skip-link" href="#main-content">Skip to content</a>
-    <SiteHeader />
+    <SiteHeader :theme="isNotFound ? 'dark' : 'light'" />
     <main id="main-content" class="app-layout__main" tabindex="-1">
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter v-if="!isNotFound" />
   </div>
 </template>
 
 <style scoped lang="scss">
+@use '../../assets/scss/mixins' as mixins;
+@use '../../assets/scss/variables' as *;
+
 .app-layout {
   display: flex;
   min-height: 100vh;
   flex-direction: column;
+  font-family: $font-family-sans;
 }
 
 .app-layout__skip-link {
@@ -27,12 +38,13 @@ import SiteHeader from '@/components/layout/SiteHeader.vue'
   left: 0.5rem;
   z-index: 100;
   padding: 0.75rem 1rem;
-  border-radius: 0 0 0.25rem 0.25rem;
-  background: #fffaf3;
-  color: #2b1a12;
+  background: $color-ivory;
+  color: $color-espresso;
   font-weight: 700;
   text-decoration: none;
   transform: translateY(-150%);
+
+  @include mixins.focus-ring($color-espresso);
 
   &:focus {
     transform: translateY(0);

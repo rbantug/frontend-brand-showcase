@@ -1,0 +1,48 @@
+// Design tokens — Penpot Design Foundations / master handoff §3.
+
+// Colours
+$color-ivory: #f5eee2;
+$color-cream: #f5eee2;
+$color-rose: #e8d5d0;
+$color-deep-cocoa: #241509;
+$color-espresso: #3b2417;
+$color-cocoa: #4a2e1e;
+$color-muted-on-light: #6b584a;
+$color-muted-on-rose: #5e423a;
+$color-supporting-on-dark: #e8d9c8;
+$color-terracotta: #c07a5b;
+$color-ivory-image: #e9e0d1;
+$color-rose-image: #d8c0bc;
+$color-ivory-field-stroke: #d9cdbb;
+$color-rose-field-stroke: #c4a8a2;
+// Implementation-only usages recorded in the handoffs
+$color-dark-terracotta: #9e5a38;
+$color-logo-tan: #9a7a5e;
+$color-detailed-on-dark: #d8c9bc;
+
+// Typography
+$font-family-display: 'Cormorant Garamond', 'Times New Roman', serif;
+$font-family-small-caps: 'Cormorant SC', 'Cormorant Garamond', serif;
+$font-family-sans:
+  'Inter',
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  sans-serif;
+
+// Spacing scale (8pt)
+$space-8: 0.5rem;
+$space-16: 1rem;
+$space-24: 1.5rem;
+$space-32: 2rem;
+$space-48: 3rem;
+$space-64: 4rem;
+$space-96: 6rem;
+
+// Layout
+$breakpoint-tablet: 48em; // 768px
+$breakpoint-desktop: 64em; // 1024px
+$content-width: 1248px;
+$header-height-mobile: 64px;
+$header-height-tablet: 72px;
+$header-height-desktop: 88px;
