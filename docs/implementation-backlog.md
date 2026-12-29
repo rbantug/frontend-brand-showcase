@@ -50,9 +50,9 @@ src/assets/images/
   creations/04-matcha-sesame/         matcha-sesame-2.avif · -additional · -macro
   creations/05-citrus-ember/          citrus-ember-1.avif · -additional · -macro
   creations/06-smoked-tea-caramel/    smoked-tea-caramel-1.avif · -additional · -macro
-  home/hero/hero-img-5.avif           (1318×736)
-  home/craft/craft-img-1.avif         (1056×942)
-  contact/cacao-atelier-box-hands-portrait-2.avif  (720×780)
+  home/hero/hero-1k.avif (1440×804) · hero-2k.avif (2880×1608, srcset)
+  home/craft/craft-img-1.avif         (1440×1284)
+  contact/cacao-atelier-box-hands-portrait-2.avif  (1440×1560)
 public/3d/
   toon_cat_free.glb                   final model (shared, both 3D flavours)
   rubber-duck.webp                     final poster (shared, both 3D flavours)

@@ -56,19 +56,12 @@ const isNotFound = computed(() => route?.name === 'not-found' || route?.meta?.is
   width: 100%;
   max-width: 75rem;
   margin-inline: auto;
-  padding: 2rem clamp(1rem, 5vw, 3rem) 4rem;
+  padding: 0 clamp(1rem, 5vw, 3rem) 4rem;
 }
 
 @media (min-width: 48em) {
   .app-layout__main {
-    padding-top: 3rem;
     padding-bottom: 5rem;
-  }
-}
-
-@media (min-width: 64em) {
-  .app-layout__main {
-    padding-top: 4rem;
   }
 }
 </style>

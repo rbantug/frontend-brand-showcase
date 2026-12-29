@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
@@ -17,34 +17,34 @@ const expectedSlugs = [
 
 const expectedImageFiles: Record<string, string[]> = {
   'raspberry-noir': [
-    'creations/01-raspberry-noir/raspberry-noir-1.avif',
-    'creations/01-raspberry-noir/raspberry-noir-1-additional.avif',
-    'creations/01-raspberry-noir/raspberry-noir-1-macro.avif',
+    'creations/01-raspberry-noir/raspberry-noir-1-1k.avif',
+    'creations/01-raspberry-noir/raspberry-noir-1-additional-1k.avif',
+    'creations/01-raspberry-noir/raspberry-noir-1-macro-1k.avif',
   ],
   'pistachio-rose': [
-    'creations/02-pistachio-rose/pistachio-rose-5.avif',
-    'creations/02-pistachio-rose/pistachio-rose-additional.avif',
-    'creations/02-pistachio-rose/pistachio-rose-macro.avif',
+    'creations/02-pistachio-rose/pistachio-rose-5-1k.avif',
+    'creations/02-pistachio-rose/pistachio-rose-additional-1k.avif',
+    'creations/02-pistachio-rose/pistachio-rose-macro-1k.avif',
   ],
   'passionfruit-caramel': [
-    'creations/03-passionfruit-caramel/passionfruit-caramel-4.avif',
-    'creations/03-passionfruit-caramel/passionfruit-caramel-additional.avif',
-    'creations/03-passionfruit-caramel/passionfruit-caramel-macro.avif',
+    'creations/03-passionfruit-caramel/passionfruit-caramel-4-1k.avif',
+    'creations/03-passionfruit-caramel/passionfruit-caramel-additional-1k.avif',
+    'creations/03-passionfruit-caramel/passionfruit-caramel-macro-1k.avif',
   ],
   'matcha-sesame': [
-    'creations/04-matcha-sesame/matcha-sesame-2.avif',
-    'creations/04-matcha-sesame/matcha-sesame-additional.avif',
-    'creations/04-matcha-sesame/matcha-sesame-macro.avif',
+    'creations/04-matcha-sesame/matcha-sesame-2-1k.avif',
+    'creations/04-matcha-sesame/matcha-sesame-additional-1k.avif',
+    'creations/04-matcha-sesame/matcha-sesame-macro-1k.avif',
   ],
   'citrus-ember': [
-    'creations/05-citrus-ember/citrus-ember-1.avif',
-    'creations/05-citrus-ember/citrus-ember-additional.avif',
-    'creations/05-citrus-ember/citrus-ember-macro.avif',
+    'creations/05-citrus-ember/citrus-ember-1-1k.avif',
+    'creations/05-citrus-ember/citrus-ember-additional-1k.avif',
+    'creations/05-citrus-ember/citrus-ember-macro-1k.avif',
   ],
   'smoked-tea-caramel': [
-    'creations/06-smoked-tea-caramel/smoked-tea-caramel-1.avif',
-    'creations/06-smoked-tea-caramel/smoked-tea-caramel-additional.avif',
-    'creations/06-smoked-tea-caramel/smoked-tea-caramel-macro.avif',
+    'creations/06-smoked-tea-caramel/smoked-tea-caramel-1-1k.avif',
+    'creations/06-smoked-tea-caramel/smoked-tea-caramel-additional-1k.avif',
+    'creations/06-smoked-tea-caramel/smoked-tea-caramel-macro-1k.avif',
   ],
 }
 
@@ -95,6 +95,16 @@ describe('products', () => {
           `${product.slug}: ${relativePath}`,
         ).toBe(true)
       }
+    }
+  })
+
+  it('has 1k and 2k variants for every creation image slot', () => {
+    const creationsDir = join(process.cwd(), 'src/assets/images/creations')
+    for (const entry of readdirSync(creationsDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue
+      const files = readdirSync(join(creationsDir, entry.name))
+      expect(files.filter((file) => file.endsWith('-1k.avif'))).toHaveLength(3)
+      expect(files.filter((file) => file.endsWith('-2k.avif'))).toHaveLength(3)
     }
   })
 

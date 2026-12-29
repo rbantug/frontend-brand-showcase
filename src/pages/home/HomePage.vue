@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import HomeClosingCta from '@/pages/home/components/HomeClosingCta.vue'
+import HomeCraft from '@/pages/home/components/HomeCraft.vue'
+import HomeFeaturedCreations from '@/pages/home/components/HomeFeaturedCreations.vue'
+import HomeHero from '@/pages/home/components/HomeHero.vue'
+import HomePhilosophy from '@/pages/home/components/HomePhilosophy.vue'
 import { usePageMetadata } from '@/composables/usePageMetadata'
 
 usePageMetadata({
@@ -9,17 +14,9 @@ usePageMetadata({
 </script>
 
 <template>
-  <div>Homepage</div>
+  <HomeHero />
+  <HomePhilosophy />
+  <HomeFeaturedCreations />
+  <HomeCraft />
+  <HomeClosingCta />
 </template>
-
-<style scoped lang="scss">
-.example-card {
-  &__title {
-    position: block;
-  }
-
-  &--featured {
-    position: block;
-  }
-}
-</style>

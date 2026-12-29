@@ -33,9 +33,18 @@ function mountApp() {
 }
 
 describe('App', () => {
-  it('mounts renders properly', () => {
+  it('renders the five homepage section placeholders in order', () => {
     const wrapper = mount(HomePage)
-    expect(wrapper.text()).toContain('Homepage')
+    const sections = wrapper.findAll('section')
+
+    expect(sections).toHaveLength(5)
+    expect(sections.map((section) => section.attributes('aria-label'))).toEqual([
+      'Hero',
+      'Philosophy',
+      'Featured creations',
+      'Craft',
+      'Closing call to action',
+    ])
   })
 
   describe('application shell', () => {
