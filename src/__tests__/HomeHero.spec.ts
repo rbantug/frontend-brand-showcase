@@ -33,6 +33,7 @@ describe('HomeHero', () => {
     expect(image.attributes('srcset')).toContain('2880w')
     expect(image.attributes('srcset')).toContain('hero-2k')
     expect(image.attributes('sizes')).toBe('100vw')
+    expect(image.attributes('fetchpriority')).toBe('high')
     expect(wrapper.find('section').attributes('style')).toContain('hero-1k-thumb')
     expect(image.classes()).not.toContain('is-loaded')
   })

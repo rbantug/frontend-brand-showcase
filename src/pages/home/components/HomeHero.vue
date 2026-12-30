@@ -1,10 +1,25 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { inject, onMounted, ref } from 'vue'
+import { headSymbol, useHead } from '@unhead/vue'
 
 import { markImageLoaded, revealLoadedImages } from '@/composables/useBlurUp'
 import heroImage1k from '@/assets/images/home/hero/hero-1k.avif'
 import heroImage2k from '@/assets/images/home/hero/hero-2k.avif'
 import heroThumb from '@/assets/images/home/hero/hero-1k-thumb.avif'
+
+if (inject(headSymbol, null)) {
+  useHead({
+    link: [
+      {
+        rel: 'preload',
+        as: 'image',
+        fetchpriority: 'high',
+        imagesrcset: `${heroImage1k} 1440w, ${heroImage2k} 2880w`,
+        sizes: '100vw',
+      },
+    ],
+  })
+}
 
 const heroRef = ref<HTMLElement | null>(null)
 
@@ -28,6 +43,7 @@ onMounted(() => {
       alt="Dark chocolate spheres and a flowing chocolate ribbon on a pale surface, with scattered cocoa crumbs and a broken piece"
       width="1440"
       height="804"
+      fetchpriority="high"
       @load="markImageLoaded"
     />
     <div class="home-hero__content">
@@ -63,7 +79,6 @@ onMounted(() => {
   object-fit: cover;
   object-position: 88% 50%;
   opacity: 0;
-  transition: opacity 0.4s ease;
 }
 
 .home-hero__image.is-loaded {
@@ -166,12 +181,6 @@ onMounted(() => {
     height: 64px;
     margin-top: 10.625rem;
     font-size: 1.125rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-hero__image {
-    transition: none;
   }
 }
 </style>
