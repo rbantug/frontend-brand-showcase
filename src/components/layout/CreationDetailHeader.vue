@@ -39,6 +39,8 @@ import LogoLockup from '@/components/layout/LogoLockup.vue'
 
 .creation-detail-header__brand {
   display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: inherit;
   text-decoration: none;
 

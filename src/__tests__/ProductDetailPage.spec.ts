@@ -75,6 +75,16 @@ describe('ProductDetailPage', () => {
     wrapper.unmount()
   })
 
+  it('drops long flavour names to the smaller desktop title size', async () => {
+    const { wrapper: longNameWrapper } = await mountDetailPage('/creations/smoked-tea-caramel')
+    expect(longNameWrapper.find('h1').classes()).toContain('creation-copy__name--long')
+    longNameWrapper.unmount()
+
+    const { wrapper: shortNameWrapper } = await mountDetailPage('/creations/raspberry-noir')
+    expect(shortNameWrapper.find('h1').classes()).not.toContain('creation-copy__name--long')
+    shortNameWrapper.unmount()
+  })
+
   it('renders unavailable next creation at 06 and links previous creation', async () => {
     const { wrapper } = await mountDetailPage('/creations/smoked-tea-caramel')
 

@@ -206,7 +206,9 @@ const supportingProducts = [
 
 .home-featured-creations__explore-link {
   transition: 200ms;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-top: 41px;
   padding-block: 4px;
   color: $color-espresso;
@@ -275,6 +277,7 @@ const supportingProducts = [
   }
 
   .home-featured-creations__explore-link {
+    min-height: 0;
     margin-top: 166px;
     font-size: 1rem;
   }

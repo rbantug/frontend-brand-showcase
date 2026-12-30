@@ -9,13 +9,19 @@ const props = defineProps<{
 }>()
 
 const tastingNotes = computed(() => props.product.tastingNotes.join(' · '))
+
+// Long flavour names drop to the 52px title size on desktop (boards 03/06)
+// so the name stays on one line inside the panel.
+const isLongName = computed(() => props.product.name.length > 16)
 </script>
 
 <template>
   <div class="creation-copy">
     <p class="creation-copy__label">THE COLLECTION · {{ position }}</p>
     <div class="creation-copy__rule" aria-hidden="true"></div>
-    <h1 class="creation-copy__name">{{ product.name }}</h1>
+    <h1 class="creation-copy__name" :class="{ 'creation-copy__name--long': isLongName }">
+      {{ product.name }}
+    </h1>
     <p class="creation-copy__descriptor">{{ product.descriptor }}</p>
     <p class="creation-copy__detailed-label">DETAILED DESCRIPTION</p>
     <p class="creation-copy__detailed">{{ product.detailedDescription }}</p>
@@ -91,7 +97,10 @@ const tastingNotes = computed(() => props.product.tastingNotes.join(' · '))
 }
 
 @media (min-width: 48em) {
+  // Over-photo panel text lightened for AA contrast (UI-04 spot-checks);
+  // mobile solid-ground colours above stay as boarded.
   .creation-copy__label {
+    color: #ffffff;
     font-size: 0.6875rem;
   }
 
@@ -116,12 +125,14 @@ const tastingNotes = computed(() => props.product.tastingNotes.join(' · '))
 
   .creation-copy__detailed {
     margin-top: 8px;
+    color: $color-cream;
     font-size: 0.9375rem;
     line-height: 1.5;
   }
 
   .creation-copy__tasting-label {
     margin-top: 14px;
+    color: $color-cream;
   }
 }
 
@@ -135,6 +146,11 @@ const tastingNotes = computed(() => props.product.tastingNotes.join(' · '))
     font-size: 4.5rem;
     font-weight: 500;
     line-height: 1.12;
+  }
+
+  .creation-copy__name--long {
+    font-size: 3.25rem;
+    line-height: 1.15;
   }
 
   .creation-copy__descriptor {

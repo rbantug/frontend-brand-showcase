@@ -140,6 +140,8 @@ onBeforeUnmount(() => {
 .site-header__brand {
   transition: 200ms;
   display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: inherit;
   text-decoration: none;
 
