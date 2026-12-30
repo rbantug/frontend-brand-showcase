@@ -13,15 +13,17 @@ const primaryItems = navigationItems.filter((item) => item.section === 'primary'
 </script>
 
 <template>
-  <nav v-if="open" id="mobile-navigation" class="mobile-nav" aria-label="Main navigation">
-    <ul class="mobile-nav__list">
-      <li v-for="item in primaryItems" :key="item.to" class="mobile-nav__item">
-        <RouterLink class="mobile-nav__link" :to="item.to" @click="emit('navigate')">
-          {{ item.label }}
-        </RouterLink>
-      </li>
-    </ul>
-  </nav>
+  <Transition name="mobile-nav">
+    <nav v-if="open" id="mobile-navigation" class="mobile-nav" aria-label="Main navigation">
+      <ul class="mobile-nav__list">
+        <li v-for="item in primaryItems" :key="item.to" class="mobile-nav__item">
+          <RouterLink class="mobile-nav__link" :to="item.to" @click="emit('navigate')">
+            {{ item.label }}
+          </RouterLink>
+        </li>
+      </ul>
+    </nav>
+  </Transition>
 </template>
 
 <style scoped lang="scss">
@@ -32,8 +34,29 @@ const primaryItems = navigationItems.filter((item) => item.section === 'primary'
   top: 100%;
   right: 0;
   left: 0;
+  z-index: -1;
   background: var(--header-panel-bg, #f5eee2);
   border-bottom: 1px solid var(--header-panel-border, transparent);
+}
+
+.mobile-nav-enter-active,
+.mobile-nav-leave-active {
+  transition:
+    transform 300ms ease,
+    opacity 300ms ease;
+}
+
+.mobile-nav-enter-from,
+.mobile-nav-leave-to {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-enter-active,
+  .mobile-nav-leave-active {
+    transition: none;
+  }
 }
 
 .mobile-nav__list {
