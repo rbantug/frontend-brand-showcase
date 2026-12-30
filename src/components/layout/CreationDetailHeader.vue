@@ -50,6 +50,7 @@ import LogoLockup from '@/components/layout/LogoLockup.vue'
 }
 
 .creation-detail-header__back-link {
+  transition: 200ms;
   display: inline-flex;
   align-items: center;
   min-height: 44px;

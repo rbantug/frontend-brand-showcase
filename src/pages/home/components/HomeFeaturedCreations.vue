@@ -205,6 +205,7 @@ const supportingProducts = [
 }
 
 .home-featured-creations__explore-link {
+  transition: 200ms;
   display: inline-block;
   margin-top: 41px;
   padding-block: 4px;

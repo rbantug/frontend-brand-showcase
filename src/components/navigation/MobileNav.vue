@@ -42,6 +42,7 @@ const primaryItems = navigationItems.filter((item) => item.section === 'primary'
 }
 
 .mobile-nav__link {
+  transition: 200ms;
   display: flex;
   align-items: center;
   min-height: 2.75rem;

@@ -336,6 +336,7 @@ onMounted(() => {
 }
 
 .creation-carousel__retry {
+  transition: 200ms;
   display: inline-flex;
   align-items: center;
   justify-content: center;

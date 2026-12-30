@@ -202,6 +202,7 @@ onMounted(() => {
 }
 
 .creation-gallery-item__cta {
+  transition: 200ms;
   display: inline-flex;
   align-items: center;
   justify-content: center;

@@ -66,6 +66,7 @@ const secondaryItems = navigationItems.filter((item) => item.section === 'second
 }
 
 .site-footer__link {
+  transition: 200ms;
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;

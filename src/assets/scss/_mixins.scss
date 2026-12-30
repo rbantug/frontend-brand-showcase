@@ -8,6 +8,8 @@
 }
 
 @mixin text-link-hover($color) {
+  transition: 200ms;
+
   &:hover {
     color: $color;
     text-decoration: underline;

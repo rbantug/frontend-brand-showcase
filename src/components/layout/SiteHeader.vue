@@ -138,6 +138,7 @@ onBeforeUnmount(() => {
 }
 
 .site-header__brand {
+  transition: 200ms;
   display: inline-flex;
   color: inherit;
   text-decoration: none;

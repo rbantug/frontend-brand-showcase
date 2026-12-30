@@ -102,6 +102,7 @@ onMounted(() => {
 }
 
 .home-hero__cta {
+  transition: 200ms;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -117,6 +118,7 @@ onMounted(() => {
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
+  transition: 200ms;
 
   @include mixins.focus-ring($color-espresso);
 

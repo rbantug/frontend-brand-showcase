@@ -33,6 +33,7 @@ const primaryItems = navigationItems.filter((item) => item.section === 'primary'
 }
 
 .main-navigation__link {
+  transition: 200ms;
   display: inline-flex;
   align-items: center;
   min-height: 1.5rem;

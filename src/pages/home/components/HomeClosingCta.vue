@@ -414,6 +414,7 @@
 }
 
 .home-closing-cta__button {
+  transition: 200ms;
   display: inline-flex;
   align-items: center;
   justify-content: center;

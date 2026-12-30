@@ -160,6 +160,7 @@ usePageMetadata({
 }
 
 .not-found__link {
+  transition: 200ms;
   display: inline-flex;
   align-items: center;
   min-height: 44px;

@@ -145,6 +145,7 @@ watch(
 }
 
 .creation-detail__neighbour {
+  transition: 200ms;
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
@@ -176,6 +177,7 @@ watch(
 }
 
 .creation-detail__neighbour-value {
+  transition: 200ms;
   font-size: 0.8125rem;
   line-height: 1.2;
   color: $color-cream;
