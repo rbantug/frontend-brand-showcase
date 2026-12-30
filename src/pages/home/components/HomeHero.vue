@@ -137,13 +137,13 @@ onMounted(() => {
 
 @media (min-width: 48em) {
   .home-hero {
-    --hero-thumb-position: 85% 50%;
+    --hero-thumb-position: 70% 50%;
 
     min-height: 480px;
   }
 
   .home-hero__image {
-    object-position: 85% 50%;
+    object-position: 70% 50%;
   }
 
   .home-hero__content {
@@ -166,7 +166,13 @@ onMounted(() => {
 
 @media (min-width: 64em) {
   .home-hero {
+    --hero-thumb-position: 60% 50%;
+
     min-height: min(900px, 100svh);
+  }
+
+  .home-hero__image {
+    object-position: 60% 50%;
   }
 
   .home-hero__content {
