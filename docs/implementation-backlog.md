@@ -185,6 +185,21 @@ General rules for UI-01A…UI-03: implement from the Penpot hi-fi boards at 1440
 
 **Dependency:** UI-00, APP-06, APP-05 (done).
 
+## IMG-01: Blur-up image placeholders
+
+**Objective:** Show a tiny blurred derivative behind every photograph until the full image loads (blur-up), replacing the current solid image-ground blocks, with no layout shift.
+
+**Scope:**
+
+- Generate one small blurred thumb per photographic slot from the existing masters (downscaled + gaussian blur, AVIF, `-thumb` suffix alongside each slot’s 1k/2k files): hero, the 18 creation slots (Main/Additional/Macro — one thumb set shared by Featured, Gallery and Detail), craft, and the contact portrait (asset exists; consumed when CRM-02 lands). Thumb budget: a few KB each; verify dimensions/weights at build.
+- Data-driven like `src`/`src2k`: extend `ProductImage` in `src/data/products.ts` with a `thumb` field (hero/craft/contact thumbs referenced from their components); update `products.spec.ts` file-existence assertions.
+- Rendering: thumb as a CSS `background-image: cover` on each media wrapper (decorative — no AT content, alt stays only on the full `<img>`); full image fades in on load (opacity transition, none under `prefers-reduced-motion`). Keep existing aspect-ratio boxes, `loading="lazy"`/hero eager behaviour, srcsets, and the detail entry preload/overlay unchanged (thumbs sit behind the overlay on detail entry; they mainly serve scroll-in loads on Home/Gallery).
+- No 3D poster blur (Phase 5), no favicon/OG work.
+
+**Acceptance:** every photographic slot on Home/Gallery/Detail (and Contact once CRM-02 lands) shows its blurred thumb until loaded, then crossfades to the full image at all breakpoints; no layout shift, no duplicated alt/AT content, reduced-motion swaps instantly; type-check/unit/lint/build pass with thumb files asserted present by tests.
+
+**Dependency:** UI-01B…UI-03 (slots implemented). Independent of Phase 5; implement when assigned.
+
 ## UI-04: Responsive, accessibility & visual verification (gate, not a build ticket)
 
 **Objective:** Verify the built routes against the design system; record defects as follow-up fixes in the owning ticket rather than inventing new interactions here.
@@ -343,7 +358,7 @@ Testing runs alongside implementation, not only at the end. Existing foundation:
 
 1. UI-00 (tokens/shell; fonts/logo when supplied) ∥ APP-06 (creation data v2)
 2. UI-01A → UI-01B…F (homepage, section by section)
-3. UI-02 (gallery) → UI-03 (detail template, photos/carousel)
+3. UI-02 (gallery) → UI-03 (detail template, photos/carousel) → IMG-01 (blur-up placeholders, when assigned)
 4. 3D-01 → 3D-02 → 3D-03 (viewer + final shared pair)
 5. CRM-01 (setup) → CRM-02 → CRM-03 (contact + HubSpot)
 6. PRIV-01 → PRIV-02 (privacy + launch gate); shared 404 completed via UI-03 + DEPLOY-01
