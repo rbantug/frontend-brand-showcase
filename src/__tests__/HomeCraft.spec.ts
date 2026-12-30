@@ -29,5 +29,16 @@ describe('HomeCraft', () => {
     expect(image.attributes('height')).toBe('1284')
     expect(image.attributes('src')).toContain('craft-img-1')
     expect(image.attributes('loading')).toBe('lazy')
+    expect(wrapper.find('.home-craft__media').attributes('style')).toContain('craft-img-1-thumb')
+    expect(image.classes()).not.toContain('is-loaded')
+  })
+
+  it('reveals the craft image on load over its blurred thumb', async () => {
+    const wrapper = mount(HomeCraft)
+    const image = wrapper.find('img')
+
+    await image.trigger('load')
+
+    expect(image.classes()).toContain('is-loaded')
   })
 })

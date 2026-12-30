@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
+import { markImageLoaded, revealLoadedImages } from '@/composables/useBlurUp'
 import type { Product } from '@/data/products'
 
 type CreationGalleryItemVariant = 'feature' | 'card' | 'split' | 'framed' | 'fullwidth'
@@ -19,12 +20,21 @@ const flavourPair = computed(() => {
 })
 
 const ctaLabel = computed(() => `Discover the creation — ${props.product.name}`)
+
+const itemRef = ref<HTMLElement | null>(null)
+
+onMounted(() => {
+  revealLoadedImages(itemRef.value)
+})
 </script>
 
 <template>
-  <article class="creation-gallery-item" :class="`creation-gallery-item--${variant}`">
+  <article ref="itemRef" class="creation-gallery-item" :class="`creation-gallery-item--${variant}`">
     <div class="creation-gallery-item__media-frame">
-      <div class="creation-gallery-item__media">
+      <div
+        class="creation-gallery-item__media"
+        :style="{ backgroundImage: `url(${product.images.main.thumb})` }"
+      >
         <img
           v-if="variant === 'fullwidth'"
           class="creation-gallery-item__image"
@@ -33,6 +43,7 @@ const ctaLabel = computed(() => `Discover the creation — ${props.product.name}
           sizes="(min-width: 64em) 1248px, (min-width: 48em) calc(100vw - 96px), calc(100vw - 48px)"
           :alt="product.images.main.alt"
           loading="lazy"
+          @load="markImageLoaded"
         />
         <img
           v-else
@@ -40,6 +51,7 @@ const ctaLabel = computed(() => `Discover the creation — ${props.product.name}
           :src="product.images.main.src"
           :alt="product.images.main.alt"
           loading="lazy"
+          @load="markImageLoaded"
         />
       </div>
     </div>
@@ -71,6 +83,8 @@ const ctaLabel = computed(() => `Discover the creation — ${props.product.name}
   overflow: hidden;
   border: 1px solid $color-rose-field-stroke;
   background: $color-rose-image;
+  background-size: cover;
+  background-position: center;
 }
 
 .creation-gallery-item__image {
@@ -78,6 +92,12 @@ const ctaLabel = computed(() => `Discover the creation — ${props.product.name}
   width: 100%;
   height: 100%;
   object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.creation-gallery-item__image.is-loaded {
+  opacity: 1;
 }
 
 .creation-gallery-item--feature .creation-gallery-item__media {
@@ -454,6 +474,12 @@ const ctaLabel = computed(() => `Discover the creation — ${props.product.name}
 
   .creation-gallery-item--fullwidth .creation-gallery-item__cta {
     margin-top: 39px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creation-gallery-item__image {
+    transition: none;
   }
 }
 </style>

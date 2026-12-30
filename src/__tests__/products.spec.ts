@@ -120,6 +120,23 @@ describe('products', () => {
     }
   })
 
+  it('provides blur-up thumbs for every creation image slot', () => {
+    for (const product of products) {
+      const images = [product.images.main, product.images.additional, product.images.macro]
+      for (const image of images) {
+        expect(image.thumb.endsWith('-thumb.avif')).toBe(true)
+        expect(image.thumb).not.toBe(image.src)
+      }
+      for (const relativePath of expectedImageFiles[product.slug] ?? []) {
+        const thumbPath = relativePath.replace('.avif', '-thumb.avif')
+        expect(
+          existsSync(join(process.cwd(), 'src/assets/images', thumbPath)),
+          `${product.slug}: ${thumbPath}`,
+        ).toBe(true)
+      }
+    }
+  })
+
   it('has 1k and 2k variants for every creation image slot', () => {
     const creationsDir = join(process.cwd(), 'src/assets/images/creations')
     for (const entry of readdirSync(creationsDir, { withFileTypes: true })) {

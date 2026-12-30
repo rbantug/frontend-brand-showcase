@@ -1,6 +1,15 @@
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
+
+import { markImageLoaded, revealLoadedImages } from '@/composables/useBlurUp'
 import { getProductBySlug } from '@/data/products'
 import type { Product } from '@/data/products'
+
+const sectionRef = ref<HTMLElement | null>(null)
+
+onMounted(() => {
+  revealLoadedImages(sectionRef.value)
+})
 
 const dominantProduct = getProductBySlug('raspberry-noir')
 const supportingProducts = [
@@ -10,7 +19,7 @@ const supportingProducts = [
 </script>
 
 <template>
-  <section class="home-featured-creations" aria-label="Featured creations">
+  <section ref="sectionRef" class="home-featured-creations" aria-label="Featured creations">
     <div class="home-featured-creations__inner">
       <h2 class="home-featured-creations__heading">Featured creations</h2>
       <div class="home-featured-creations__layout">
@@ -22,12 +31,16 @@ const supportingProducts = [
             class="home-featured-creations__card-link"
             :to="`/creations/${dominantProduct.slug}`"
           >
-            <div class="home-featured-creations__media">
+            <div
+              class="home-featured-creations__media"
+              :style="{ backgroundImage: `url(${dominantProduct.images.main.thumb})` }"
+            >
               <img
                 class="home-featured-creations__image"
                 :src="dominantProduct.images.main.src"
                 :alt="dominantProduct.images.main.alt"
                 loading="lazy"
+                @load="markImageLoaded"
               />
             </div>
             <div class="home-featured-creations__rule" aria-hidden="true"></div>
@@ -45,12 +58,16 @@ const supportingProducts = [
               class="home-featured-creations__card-link"
               :to="`/creations/${product.slug}`"
             >
-              <div class="home-featured-creations__media">
+              <div
+                class="home-featured-creations__media"
+                :style="{ backgroundImage: `url(${product.images.main.thumb})` }"
+              >
                 <img
                   class="home-featured-creations__image"
                   :src="product.images.main.src"
                   :alt="product.images.main.alt"
                   loading="lazy"
+                  @load="markImageLoaded"
                 />
               </div>
               <div class="home-featured-creations__rule" aria-hidden="true"></div>
@@ -114,6 +131,8 @@ const supportingProducts = [
 .home-featured-creations__media {
   overflow: hidden;
   background: $color-ivory-image;
+  background-size: cover;
+  background-position: center;
 }
 
 .home-featured-creations__card--dominant .home-featured-creations__media {
@@ -129,6 +148,12 @@ const supportingProducts = [
   width: 100%;
   height: 100%;
   object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.home-featured-creations__image.is-loaded {
+  opacity: 1;
 }
 
 .home-featured-creations__rule {
@@ -324,6 +349,12 @@ const supportingProducts = [
   .home-featured-creations__explore-link {
     margin-top: 74px;
     font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-featured-creations__image {
+    transition: none;
   }
 }
 </style>

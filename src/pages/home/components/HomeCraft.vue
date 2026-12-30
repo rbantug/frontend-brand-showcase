@@ -1,9 +1,19 @@
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
+
+import { markImageLoaded, revealLoadedImages } from '@/composables/useBlurUp'
 import craftImage from '@/assets/images/home/craft/craft-img-1.avif'
+import craftThumb from '@/assets/images/home/craft/craft-img-1-thumb.avif'
+
+const craftRef = ref<HTMLElement | null>(null)
+
+onMounted(() => {
+  revealLoadedImages(craftRef.value)
+})
 </script>
 
 <template>
-  <section class="home-craft" aria-label="Craft">
+  <section ref="craftRef" class="home-craft" aria-label="Craft">
     <div class="home-craft__inner">
       <div class="home-craft__text">
         <div class="home-craft__rule" aria-hidden="true"></div>
@@ -15,7 +25,7 @@ import craftImage from '@/assets/images/home/craft/craft-img-1.avif'
           is crafted to perfection.
         </p>
       </div>
-      <div class="home-craft__media">
+      <div class="home-craft__media" :style="{ backgroundImage: `url(${craftThumb})` }">
         <img
           class="home-craft__image"
           :src="craftImage"
@@ -23,6 +33,7 @@ import craftImage from '@/assets/images/home/craft/craft-img-1.avif'
           width="1440"
           height="1284"
           loading="lazy"
+          @load="markImageLoaded"
         />
       </div>
     </div>
@@ -53,6 +64,8 @@ import craftImage from '@/assets/images/home/craft/craft-img-1.avif'
   aspect-ratio: 327 / 280;
   overflow: hidden;
   background: $color-rose-image;
+  background-size: cover;
+  background-position: center;
 }
 
 .home-craft__image {
@@ -60,6 +73,12 @@ import craftImage from '@/assets/images/home/craft/craft-img-1.avif'
   width: 100%;
   height: 100%;
   object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.home-craft__image.is-loaded {
+  opacity: 1;
 }
 
 .home-craft__rule {
@@ -153,6 +172,12 @@ import craftImage from '@/assets/images/home/craft/craft-img-1.avif'
     margin-top: 50px;
     max-width: 520px;
     font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-craft__image {
+    transition: none;
   }
 }
 </style>

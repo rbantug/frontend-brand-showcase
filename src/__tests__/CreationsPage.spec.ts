@@ -82,6 +82,11 @@ describe('CreationsPage', () => {
       expect(image.attributes('loading')).toBe('lazy')
       expect(image.attributes('src')).toBeTruthy()
     }
+    const medias = wrapper.findAll('.creation-gallery-item__media')
+    expect(medias).toHaveLength(6)
+    for (const media of medias) {
+      expect(media.attributes('style')).toContain('-thumb')
+    }
   })
 
   it('provides a 2k srcset candidate for the full-width final image', () => {

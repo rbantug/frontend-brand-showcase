@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 
 import type { Product, ProductImage } from '@/data/products'
+import { markImageLoaded, revealLoadedImages } from '@/composables/useBlurUp'
 import { usePrefersReducedMotion } from '@/composables/usePrefersReducedMotion'
 
 const props = defineProps<{
@@ -27,6 +28,7 @@ const failedSlides = ref<Set<number>>(new Set())
 const attemptedSlides = ref<Set<number>>(new Set())
 const retryAttempts = ref(0)
 const touchStartX = ref<number | null>(null)
+const carouselRef = ref<HTMLElement | null>(null)
 
 const totalSlides = computed(() => slides.value.length)
 const isFirstSlide = computed(() => activeIndex.value === 0)
@@ -85,6 +87,7 @@ async function preloadAll() {
       loadedCount.value += 1
     }),
   )
+  revealLoadedImages(carouselRef.value)
   isLeaving.value = true
   const fadeDelay = usePrefersReducedMotion() ? 0 : 500
   window.setTimeout(() => {
@@ -103,6 +106,15 @@ function onImageError(index: number) {
   if (!failedSlides.value.has(index)) {
     failedSlides.value = new Set(failedSlides.value).add(index)
     attemptedSlides.value = new Set(attemptedSlides.value).add(index)
+  }
+}
+
+function onSlideImageLoad(event: Event, index: number) {
+  markImageLoaded(event)
+  if (failedSlides.value.has(index)) {
+    const nextFailed = new Set(failedSlides.value)
+    nextFailed.delete(index)
+    failedSlides.value = nextFailed
   }
 }
 
@@ -153,12 +165,14 @@ function slideClass(index: number): string {
 }
 
 onMounted(() => {
+  revealLoadedImages(carouselRef.value)
   void preloadAll()
 })
 </script>
 
 <template>
   <div
+    ref="carouselRef"
     class="creation-carousel"
     tabindex="0"
     role="region"
@@ -175,6 +189,7 @@ onMounted(() => {
         class="creation-carousel__slide"
         :class="slideClass(index)"
         :aria-hidden="index !== activeIndex"
+        :style="{ backgroundImage: `url(${slide.image.thumb})` }"
       >
         <img
           class="creation-carousel__image"
@@ -182,6 +197,7 @@ onMounted(() => {
           :srcset="slideSrcset(index, slide.image)"
           sizes="100vw"
           :alt="index === activeIndex ? slide.image.alt : ''"
+          @load="onSlideImageLoad($event, index)"
           @error="onImageError(index)"
         />
       </div>
@@ -265,6 +281,8 @@ onMounted(() => {
   inset: 0;
   opacity: 0;
   pointer-events: none;
+  background-size: cover;
+  background-position: center;
   transition:
     opacity 0.6s ease,
     transform 0.6s ease;
@@ -289,6 +307,12 @@ onMounted(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.creation-carousel__image.is-loaded {
+  opacity: 1;
 }
 
 .creation-carousel__failure {
@@ -549,6 +573,7 @@ onMounted(() => {
 
 @media (prefers-reduced-motion: reduce) {
   .creation-carousel__slide,
+  .creation-carousel__image,
   .creation-carousel__overlay,
   .creation-carousel__overlay-fill,
   .creation-carousel__progress-fill {

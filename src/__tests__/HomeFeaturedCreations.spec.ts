@@ -70,6 +70,11 @@ describe('HomeFeaturedCreations', () => {
       expect(image.attributes('loading')).toBe('lazy')
       expect(image.attributes('src')).toBeTruthy()
     }
+    const medias = wrapper.findAll('.home-featured-creations__media')
+    expect(medias).toHaveLength(3)
+    for (const media of medias) {
+      expect(media.attributes('style')).toContain('-thumb')
+    }
   })
 
   it('renders the explore link to the creations collection', () => {

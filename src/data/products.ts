@@ -1,44 +1,63 @@
 import type { ProductSlug } from './productSlugs.ts'
 import citrusEmberAdditional from '../assets/images/creations/05-citrus-ember/citrus-ember-additional-1k.avif'
+import citrusEmberAdditionalThumb from '../assets/images/creations/05-citrus-ember/citrus-ember-additional-1k-thumb.avif'
 import citrusEmberAdditional2k from '../assets/images/creations/05-citrus-ember/citrus-ember-additional-2k.avif'
 import citrusEmberMacro from '../assets/images/creations/05-citrus-ember/citrus-ember-macro-1k.avif'
+import citrusEmberMacroThumb from '../assets/images/creations/05-citrus-ember/citrus-ember-macro-1k-thumb.avif'
 import citrusEmberMacro2k from '../assets/images/creations/05-citrus-ember/citrus-ember-macro-2k.avif'
 import citrusEmberMain from '../assets/images/creations/05-citrus-ember/citrus-ember-1-1k.avif'
+import citrusEmberMainThumb from '../assets/images/creations/05-citrus-ember/citrus-ember-1-1k-thumb.avif'
 import citrusEmberMain2k from '../assets/images/creations/05-citrus-ember/citrus-ember-2k.avif'
 import matchaSesameAdditional from '../assets/images/creations/04-matcha-sesame/matcha-sesame-additional-1k.avif'
+import matchaSesameAdditionalThumb from '../assets/images/creations/04-matcha-sesame/matcha-sesame-additional-1k-thumb.avif'
 import matchaSesameAdditional2k from '../assets/images/creations/04-matcha-sesame/matcha-sesame-additional-2k.avif'
 import matchaSesameMacro from '../assets/images/creations/04-matcha-sesame/matcha-sesame-macro-1k.avif'
+import matchaSesameMacroThumb from '../assets/images/creations/04-matcha-sesame/matcha-sesame-macro-1k-thumb.avif'
 import matchaSesameMacro2k from '../assets/images/creations/04-matcha-sesame/matcha-sesame-macro-2k.avif'
 import matchaSesameMain from '../assets/images/creations/04-matcha-sesame/matcha-sesame-2-1k.avif'
+import matchaSesameMainThumb from '../assets/images/creations/04-matcha-sesame/matcha-sesame-2-1k-thumb.avif'
 import matchaSesameMain2k from '../assets/images/creations/04-matcha-sesame/matcha-sesame-2k.avif'
 import passionfruitCaramelAdditional from '../assets/images/creations/03-passionfruit-caramel/passionfruit-caramel-additional-1k.avif'
+import passionfruitCaramelAdditionalThumb from '../assets/images/creations/03-passionfruit-caramel/passionfruit-caramel-additional-1k-thumb.avif'
 import passionfruitCaramelAdditional2k from '../assets/images/creations/03-passionfruit-caramel/passionfruit-caramel-additional-2k.avif'
 import passionfruitCaramelMacro from '../assets/images/creations/03-passionfruit-caramel/passionfruit-caramel-macro-1k.avif'
+import passionfruitCaramelMacroThumb from '../assets/images/creations/03-passionfruit-caramel/passionfruit-caramel-macro-1k-thumb.avif'
 import passionfruitCaramelMacro2k from '../assets/images/creations/03-passionfruit-caramel/passionfruit-caramel-macro-2k.avif'
 import passionfruitCaramelMain from '../assets/images/creations/03-passionfruit-caramel/passionfruit-caramel-4-1k.avif'
+import passionfruitCaramelMainThumb from '../assets/images/creations/03-passionfruit-caramel/passionfruit-caramel-4-1k-thumb.avif'
 import passionfruitCaramelMain2k from '../assets/images/creations/03-passionfruit-caramel/passionfruit-caramel-2k.avif'
 import pistachioRoseAdditional from '../assets/images/creations/02-pistachio-rose/pistachio-rose-additional-1k.avif'
+import pistachioRoseAdditionalThumb from '../assets/images/creations/02-pistachio-rose/pistachio-rose-additional-1k-thumb.avif'
 import pistachioRoseAdditional2k from '../assets/images/creations/02-pistachio-rose/pistachio-rose-additional-2k.avif'
 import pistachioRoseMacro from '../assets/images/creations/02-pistachio-rose/pistachio-rose-macro-1k.avif'
+import pistachioRoseMacroThumb from '../assets/images/creations/02-pistachio-rose/pistachio-rose-macro-1k-thumb.avif'
 import pistachioRoseMacro2k from '../assets/images/creations/02-pistachio-rose/pistachio-rose-macro-2k.avif'
 import pistachioRoseMain from '../assets/images/creations/02-pistachio-rose/pistachio-rose-5-1k.avif'
+import pistachioRoseMainThumb from '../assets/images/creations/02-pistachio-rose/pistachio-rose-5-1k-thumb.avif'
 import pistachioRoseMain2k from '../assets/images/creations/02-pistachio-rose/pistachio-rose-2k.avif'
 import raspberryNoirAdditional from '../assets/images/creations/01-raspberry-noir/raspberry-noir-1-additional-1k.avif'
+import raspberryNoirAdditionalThumb from '../assets/images/creations/01-raspberry-noir/raspberry-noir-1-additional-1k-thumb.avif'
 import raspberryNoirAdditional2k from '../assets/images/creations/01-raspberry-noir/raspberry-noir-additional-2k.avif'
 import raspberryNoirMacro from '../assets/images/creations/01-raspberry-noir/raspberry-noir-1-macro-1k.avif'
+import raspberryNoirMacroThumb from '../assets/images/creations/01-raspberry-noir/raspberry-noir-1-macro-1k-thumb.avif'
 import raspberryNoirMacro2k from '../assets/images/creations/01-raspberry-noir/raspberry-noir-macro-2k.avif'
 import raspberryNoirMain from '../assets/images/creations/01-raspberry-noir/raspberry-noir-1-1k.avif'
+import raspberryNoirMainThumb from '../assets/images/creations/01-raspberry-noir/raspberry-noir-1-1k-thumb.avif'
 import raspberryNoirMain2k from '../assets/images/creations/01-raspberry-noir/raspberry-noir-2k.avif'
 import smokedTeaCaramelAdditional from '../assets/images/creations/06-smoked-tea-caramel/smoked-tea-caramel-additional-1k.avif'
+import smokedTeaCaramelAdditionalThumb from '../assets/images/creations/06-smoked-tea-caramel/smoked-tea-caramel-additional-1k-thumb.avif'
 import smokedTeaCaramelAdditional2k from '../assets/images/creations/06-smoked-tea-caramel/smoked-tea-caramel-additional-2k.avif'
 import smokedTeaCaramelMacro from '../assets/images/creations/06-smoked-tea-caramel/smoked-tea-caramel-macro-1k.avif'
+import smokedTeaCaramelMacroThumb from '../assets/images/creations/06-smoked-tea-caramel/smoked-tea-caramel-macro-1k-thumb.avif'
 import smokedTeaCaramelMacro2k from '../assets/images/creations/06-smoked-tea-caramel/smoked-tea-caramel-macro-2k.avif'
 import smokedTeaCaramelMain from '../assets/images/creations/06-smoked-tea-caramel/smoked-tea-caramel-1-1k.avif'
+import smokedTeaCaramelMainThumb from '../assets/images/creations/06-smoked-tea-caramel/smoked-tea-caramel-1-1k-thumb.avif'
 import smokedTeaCaramelMain2k from '../assets/images/creations/06-smoked-tea-caramel/smoked-tea-caramel-2k.avif'
 
 export interface ProductImage {
   src: string
   src2k: string
+  thumb: string
   alt: string
 }
 
@@ -82,16 +101,19 @@ export const products: Product[] = [
       main: {
         src: raspberryNoirMain,
         src2k: raspberryNoirMain2k,
+        thumb: raspberryNoirMainThumb,
         alt: 'Cracked dark chocolate sphere revealing glossy red raspberry filling, a fresh raspberry beside it',
       },
       additional: {
         src: raspberryNoirAdditional,
         src2k: raspberryNoirAdditional2k,
+        thumb: raspberryNoirAdditionalThumb,
         alt: 'Top-down view of two dark chocolate spheres, one cracked open to red filling, surrounded by fresh raspberries',
       },
       macro: {
         src: raspberryNoirMacro,
         src2k: raspberryNoirMacro2k,
+        thumb: raspberryNoirMacroThumb,
         alt: 'Close-up of glossy red raspberry filling with seeds, oozing from cracked dark chocolate',
       },
     },
@@ -110,16 +132,19 @@ export const products: Product[] = [
       main: {
         src: pistachioRoseMain,
         src2k: pistachioRoseMain2k,
+        thumb: pistachioRoseMainThumb,
         alt: 'Cluster of dark chocolate pieces with one halved to show pale green filling, pistachios and rose petals scattered beside',
       },
       additional: {
         src: pistachioRoseAdditional,
         src2k: pistachioRoseAdditional2k,
+        thumb: pistachioRoseAdditionalThumb,
         alt: 'Top-down view of dark chocolate pieces with one halved to show pale green filling, pistachios and rose petals beside',
       },
       macro: {
         src: pistachioRoseMacro,
         src2k: pistachioRoseMacro2k,
+        thumb: pistachioRoseMacroThumb,
         alt: 'Close-up of smooth pale green filling with chopped pistachio pieces, a rose petal at the edge',
       },
     },
@@ -136,16 +161,19 @@ export const products: Product[] = [
       main: {
         src: passionfruitCaramelMain,
         src2k: passionfruitCaramelMain2k,
+        thumb: passionfruitCaramelMainThumb,
         alt: 'Halved faceted dark chocolate dome with golden passion fruit filling, beside a halved passion fruit and a caramel ribbon',
       },
       additional: {
         src: passionfruitCaramelAdditional,
         src2k: passionfruitCaramelAdditional2k,
+        thumb: passionfruitCaramelAdditionalThumb,
         alt: 'Top-down view of faceted dark chocolate domes on gold, one halved to show golden filling, a caramel ribbon across',
       },
       macro: {
         src: passionfruitCaramelMacro,
         src2k: passionfruitCaramelMacro2k,
+        thumb: passionfruitCaramelMacroThumb,
         alt: 'Close-up of golden passion fruit filling with dark seeds, dripping from cracked dark chocolate',
       },
     },
@@ -162,16 +190,19 @@ export const products: Product[] = [
       main: {
         src: matchaSesameMain,
         src2k: matchaSesameMain2k,
+        thumb: matchaSesameMainThumb,
         alt: 'Halved dark chocolate showing green filling over a crumbly base, whole coated pieces behind',
       },
       additional: {
         src: matchaSesameAdditional,
         src2k: matchaSesameAdditional2k,
+        thumb: matchaSesameAdditionalThumb,
         alt: 'Top-down view of three coated chocolate pieces, one halved to reveal green filling',
       },
       macro: {
         src: matchaSesameMacro,
         src2k: matchaSesameMacro2k,
+        thumb: matchaSesameMacroThumb,
         alt: 'Close-up of green filling and sesame-crumb base inside dark chocolate',
       },
     },
@@ -188,16 +219,19 @@ export const products: Product[] = [
       main: {
         src: citrusEmberMain,
         src2k: citrusEmberMain2k,
+        thumb: citrusEmberMainThumb,
         alt: 'Halved dark chocolate with golden citrus filling, orange peel curls behind it',
       },
       additional: {
         src: citrusEmberAdditional,
         src2k: citrusEmberAdditional2k,
+        thumb: citrusEmberAdditionalThumb,
         alt: 'Top-down view of dark chocolate pieces with one halved to show golden filling, orange peel curls scattered above',
       },
       macro: {
         src: citrusEmberMacro,
         src2k: citrusEmberMacro2k,
+        thumb: citrusEmberMacroThumb,
         alt: 'Close-up of golden citrus filling flecked with zest inside dark chocolate',
       },
     },
@@ -216,16 +250,19 @@ export const products: Product[] = [
       main: {
         src: smokedTeaCaramelMain,
         src2k: smokedTeaCaramelMain2k,
+        thumb: smokedTeaCaramelMainThumb,
         alt: 'Halved square of dark chocolate with flowing caramel filling, loose tea leaves scattered on wood',
       },
       additional: {
         src: smokedTeaCaramelAdditional,
         src2k: smokedTeaCaramelAdditional2k,
+        thumb: smokedTeaCaramelAdditionalThumb,
         alt: 'Top-down view of square dark chocolate pieces, one broken to show caramel, loose tea leaves scattered',
       },
       macro: {
         src: smokedTeaCaramelMacro,
         src2k: smokedTeaCaramelMacro2k,
+        thumb: smokedTeaCaramelMacroThumb,
         alt: 'Close-up of smooth caramel filling inside dark chocolate, loose tea leaves below',
       },
     },

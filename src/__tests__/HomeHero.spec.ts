@@ -33,6 +33,17 @@ describe('HomeHero', () => {
     expect(image.attributes('srcset')).toContain('2880w')
     expect(image.attributes('srcset')).toContain('hero-2k')
     expect(image.attributes('sizes')).toBe('100vw')
+    expect(wrapper.find('section').attributes('style')).toContain('hero-1k-thumb')
+    expect(image.classes()).not.toContain('is-loaded')
+  })
+
+  it('reveals the hero image on load over its blurred thumb', async () => {
+    const wrapper = mount(HomeHero, { global: { stubs: { RouterLink: RouterLinkStub } } })
+    const image = wrapper.find('img')
+
+    await image.trigger('load')
+
+    expect(image.classes()).toContain('is-loaded')
   })
 
   it('renders the creations CTA as a link to /creations', () => {

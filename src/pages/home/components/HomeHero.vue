@@ -1,10 +1,25 @@
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
+
+import { markImageLoaded, revealLoadedImages } from '@/composables/useBlurUp'
 import heroImage1k from '@/assets/images/home/hero/hero-1k.avif'
 import heroImage2k from '@/assets/images/home/hero/hero-2k.avif'
+import heroThumb from '@/assets/images/home/hero/hero-1k-thumb.avif'
+
+const heroRef = ref<HTMLElement | null>(null)
+
+onMounted(() => {
+  revealLoadedImages(heroRef.value)
+})
 </script>
 
 <template>
-  <section class="home-hero" aria-label="Hero">
+  <section
+    ref="heroRef"
+    class="home-hero"
+    aria-label="Hero"
+    :style="{ backgroundImage: `url(${heroThumb})` }"
+  >
     <img
       class="home-hero__image"
       :src="heroImage1k"
@@ -13,6 +28,7 @@ import heroImage2k from '@/assets/images/home/hero/hero-2k.avif'
       alt="Dark chocolate spheres and a flowing chocolate ribbon on a pale surface, with scattered cocoa crumbs and a broken piece"
       width="1440"
       height="804"
+      @load="markImageLoaded"
     />
     <div class="home-hero__content">
       <h1 class="home-hero__headline">The unexpected is worth tasting</h1>
@@ -26,6 +42,8 @@ import heroImage2k from '@/assets/images/home/hero/hero-2k.avif'
 @use '../../../assets/scss/variables' as *;
 
 .home-hero {
+  --hero-thumb-position: 88% 50%;
+
   position: relative;
   display: flex;
   min-height: 500px;
@@ -33,6 +51,8 @@ import heroImage2k from '@/assets/images/home/hero/hero-2k.avif'
   overflow: hidden;
   color: $color-espresso;
   background: $color-ivory;
+  background-size: cover;
+  background-position: var(--hero-thumb-position);
 }
 
 .home-hero__image {
@@ -42,6 +62,12 @@ import heroImage2k from '@/assets/images/home/hero/hero-2k.avif'
   height: 100%;
   object-fit: cover;
   object-position: 88% 50%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.home-hero__image.is-loaded {
+  opacity: 1;
 }
 
 .home-hero__content {
@@ -94,6 +120,8 @@ import heroImage2k from '@/assets/images/home/hero/hero-2k.avif'
 
 @media (min-width: 48em) {
   .home-hero {
+    --hero-thumb-position: 85% 50%;
+
     min-height: 480px;
   }
 
@@ -138,6 +166,12 @@ import heroImage2k from '@/assets/images/home/hero/hero-2k.avif'
     height: 64px;
     margin-top: 10.625rem;
     font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__image {
+    transition: none;
   }
 }
 </style>

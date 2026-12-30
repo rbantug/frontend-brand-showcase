@@ -155,6 +155,38 @@ describe('CreationCarousel', () => {
     wrapper.unmount()
   })
 
+  it('shows blurred thumbs behind slides and reveals each image on load', async () => {
+    const wrapper = mountCarousel()
+    await flushPromises()
+
+    const slides = wrapper.findAll('.creation-carousel__slide')
+    expect(slides).toHaveLength(3)
+    for (const slide of slides) {
+      expect(slide.attributes('style')).toContain('-thumb')
+    }
+
+    const firstImage = wrapper.find('.creation-carousel__image')
+    expect(firstImage.classes()).not.toContain('is-loaded')
+    await firstImage.trigger('load')
+    expect(firstImage.classes()).toContain('is-loaded')
+    wrapper.unmount()
+  })
+
+  it('clears the media failure state when the slide image loads', async () => {
+    const wrapper = mountCarousel()
+    await flushPromises()
+
+    const firstImage = wrapper.find('.creation-carousel__image')
+    await firstImage.trigger('error')
+    expect(wrapper.find('.creation-carousel__failure').exists()).toBe(true)
+    expect(wrapper.find('.creation-carousel__failure-message').text()).toBe('MEDIA COULD NOT LOAD')
+
+    await firstImage.trigger('load')
+    expect(wrapper.find('.creation-carousel__failure').exists()).toBe(false)
+    expect(firstImage.classes()).toContain('is-loaded')
+    wrapper.unmount()
+  })
+
   it('provides 1k and 2k srcset candidates for every slide', async () => {
     const wrapper = mountCarousel()
     await flushPromises()
