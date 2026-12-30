@@ -98,6 +98,28 @@ describe('products', () => {
     }
   })
 
+  it('provides 2k sources for every creation image slot', () => {
+    for (const product of products) {
+      const images = [product.images.main, product.images.additional, product.images.macro]
+      for (const image of images) {
+        expect(image.src2k.endsWith('-2k.avif')).toBe(true)
+        expect(image.src2k).not.toBe(image.src)
+      }
+      for (const relativePath of expectedImageFiles[product.slug] ?? []) {
+        const twoKPath = relativePath
+          .replace(/-\d+-additional-1k\.avif$/, '-additional-2k.avif')
+          .replace(/-\d+-macro-1k\.avif$/, '-macro-2k.avif')
+          .replace(/-\d+-1k\.avif$/, '-2k.avif')
+          .replace('-additional-1k.avif', '-additional-2k.avif')
+          .replace('-macro-1k.avif', '-macro-2k.avif')
+        expect(
+          existsSync(join(process.cwd(), 'src/assets/images', twoKPath)),
+          `${product.slug}: ${twoKPath}`,
+        ).toBe(true)
+      }
+    }
+  })
+
   it('has 1k and 2k variants for every creation image slot', () => {
     const creationsDir = join(process.cwd(), 'src/assets/images/creations')
     for (const entry of readdirSync(creationsDir, { withFileTypes: true })) {

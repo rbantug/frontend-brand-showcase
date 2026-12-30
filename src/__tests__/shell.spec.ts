@@ -135,6 +135,7 @@ describe('AppLayout not-found treatment', () => {
       routes: [
         { path: '/', name: 'home', component: DummyPage },
         { path: '/creations', name: 'creations', component: DummyPage },
+        { path: '/creations/:slug', name: 'product-detail', component: DummyPage },
         {
           path: '/:pathMatch(.*)*',
           name: 'not-found',
@@ -163,6 +164,29 @@ describe('AppLayout not-found treatment', () => {
     const { router, wrapper } = mountLayout()
     await router.push('/missing-page')
 
+    expect(wrapper.find('footer').exists()).toBe(false)
+    expect(wrapper.find('header').classes()).toContain('site-header--dark')
+    wrapper.unmount()
+  })
+
+  it('renders the creation detail header with the shared footer on a valid creation route', async () => {
+    const { router, wrapper } = mountLayout()
+    await router.push('/creations/raspberry-noir')
+
+    expect(wrapper.find('.creation-detail-header').exists()).toBe(true)
+    expect(wrapper.find('.site-header').exists()).toBe(false)
+    const backLink = wrapper.find('.creation-detail-header__back-link')
+    expect(backLink.exists()).toBe(true)
+    expect(backLink.text()).toBe('BACK TO CREATIONS')
+    expect(wrapper.find('footer').exists()).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('renders the dark header without a footer for an unknown creation slug', async () => {
+    const { router, wrapper } = mountLayout()
+    await router.push('/creations/does-not-exist')
+
+    expect(wrapper.find('.creation-detail-header').exists()).toBe(false)
     expect(wrapper.find('footer').exists()).toBe(false)
     expect(wrapper.find('header').classes()).toContain('site-header--dark')
     wrapper.unmount()

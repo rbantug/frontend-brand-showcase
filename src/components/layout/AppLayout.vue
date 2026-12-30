@@ -2,18 +2,33 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
+import CreationDetailHeader from '@/components/layout/CreationDetailHeader.vue'
 import SiteFooter from '@/components/layout/SiteFooter.vue'
 import SiteHeader from '@/components/layout/SiteHeader.vue'
+import { getProductBySlug } from '@/data/products'
 
 const route = useRoute()
 
-const isNotFound = computed(() => route?.name === 'not-found' || route?.meta?.isNotFound === true)
+const isProductDetail = computed(() => {
+  if (route?.name !== 'product-detail') return false
+  const slug = route.params.slug
+  const value = Array.isArray(slug) ? slug[0] : slug
+  return value ? getProductBySlug(value) !== undefined : false
+})
+
+const isNotFound = computed(
+  () =>
+    route?.name === 'not-found' ||
+    route?.meta?.isNotFound === true ||
+    (route?.name === 'product-detail' && !isProductDetail.value),
+)
 </script>
 
 <template>
-  <div class="app-layout">
+  <div class="app-layout" :class="{ 'app-layout--not-found': isNotFound }">
     <a class="app-layout__skip-link" href="#main-content">Skip to content</a>
-    <SiteHeader :theme="isNotFound ? 'dark' : 'light'" />
+    <CreationDetailHeader v-if="isProductDetail" />
+    <SiteHeader v-else :theme="isNotFound ? 'dark' : 'light'" />
     <main id="main-content" class="app-layout__main" tabindex="-1">
       <slot />
     </main>
@@ -30,6 +45,10 @@ const isNotFound = computed(() => route?.name === 'not-found' || route?.meta?.is
   min-height: 100vh;
   flex-direction: column;
   font-family: $font-family-sans;
+}
+
+.app-layout--not-found {
+  background: $color-deep-cocoa;
 }
 
 .app-layout__skip-link {
