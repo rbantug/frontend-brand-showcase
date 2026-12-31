@@ -121,6 +121,7 @@ describe('Creation3DViewer', () => {
 
   afterEach(() => {
     document.body.innerHTML = ''
+    vi.unstubAllGlobals()
     vi.restoreAllMocks()
   })
 
@@ -272,6 +273,60 @@ describe('Creation3DViewer', () => {
     runLoop()
     expect(group.rotation.y).toBeCloseTo(0)
     expect(mocks.camera?.position.z).toBeCloseTo(3.2)
+    wrapper.unmount()
+  })
+
+  it('offsets the model right of centre at desktop widths to clear the copy panel', async () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn<(query: string) => MediaQueryList>((query) => ({
+        matches: query.includes('64em'),
+        media: query,
+        onchange: null,
+        addEventListener: vi.fn<() => void>(),
+        removeEventListener: vi.fn<() => void>(),
+        addListener: vi.fn<() => void>(),
+        removeListener: vi.fn<() => void>(),
+        dispatchEvent: vi.fn<() => boolean>(),
+      })),
+    )
+    mocks.loadAsync.mockResolvedValue(makeFakeGLTF())
+
+    const wrapper = mountViewer()
+    await flushPromises()
+    const group = addedGroup()
+
+    runLoop()
+    // 210px boarded offset at the 852px stage height, in world units.
+    expect(group.position.x).toBeCloseTo((210 * 2.65) / 852)
+    expect(group.position.y).toBeCloseTo(0)
+    wrapper.unmount()
+  })
+
+  it('lifts and slightly scales down the model at tablet widths to clear the panel band', async () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn<(query: string) => MediaQueryList>((query) => ({
+        matches: query.includes('48em') && !query.includes('64em'),
+        media: query,
+        onchange: null,
+        addEventListener: vi.fn<() => void>(),
+        removeEventListener: vi.fn<() => void>(),
+        addListener: vi.fn<() => void>(),
+        removeListener: vi.fn<() => void>(),
+        dispatchEvent: vi.fn<() => boolean>(),
+      })),
+    )
+    mocks.loadAsync.mockResolvedValue(makeFakeGLTF())
+
+    const wrapper = mountViewer()
+    await flushPromises()
+    const group = addedGroup()
+
+    runLoop()
+    expect(group.position.y).toBeCloseTo((202 * 2.65) / 852)
+    expect(group.position.x).toBeCloseTo(0)
+    expect(group.scale.x).toBeCloseTo(0.92)
     wrapper.unmount()
   })
 

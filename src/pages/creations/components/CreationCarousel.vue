@@ -75,8 +75,9 @@ const is3DSlideActive = computed(
 const loadingProgress = computed(() =>
   slides.value.length > 0 ? Math.round((loadedCount.value / slides.value.length) * 100) : 100,
 )
-const slideProgress = computed(() =>
-  totalSlides.value > 0 ? ((activeIndex.value + 1) / totalSlides.value) * 100 : 100,
+// Fraction 0..1, applied via transform (see .creation-carousel__progress-fill).
+const slideProgressFraction = computed(() =>
+  totalSlides.value > 0 ? (activeIndex.value + 1) / totalSlides.value : 1,
 )
 const counterText = computed(
   () =>
@@ -291,7 +292,7 @@ onMounted(() => {
       <div class="creation-carousel__progress" aria-hidden="true">
         <span
           class="creation-carousel__progress-fill"
-          :style="{ width: `${slideProgress}%` }"
+          :style="{ transform: `scaleX(${slideProgressFraction})` }"
         ></span>
       </div>
       <div class="creation-carousel__buttons">
@@ -478,11 +479,15 @@ onMounted(() => {
   background: rgba(245, 238, 226, 0.35);
 }
 
+// Transform-driven (compositor) instead of width (layout) so the bar
+// glides smoothly alongside the 0.6s slide dissolve it belongs to.
 .creation-carousel__progress-fill {
   display: block;
+  width: 100%;
   height: 100%;
   background: $color-terracotta;
-  transition: width 0.4s ease;
+  transform-origin: left center;
+  transition: transform 0.6s ease;
 }
 
 .creation-carousel__buttons {

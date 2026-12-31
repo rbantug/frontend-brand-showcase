@@ -40,6 +40,31 @@ function resetView() {
   hasInteracted.value = false
 }
 
+// Boarded composition (Penpot 3D slide boards): the object sits clear of
+// the copy panel — right of centre on desktop, above the panel band on
+// tablet — with the instruction directly below it. Offsets are expressed
+// in world units via the default camera's visible height at the default
+// distance (fov 45 => 2 * 3.2 * tan(22.5deg) ~= 2.65 units).
+const VISIBLE_HEIGHT_UNITS = 2.65
+const frameOffset = ref({ x: 0, y: 0, scale: 1 })
+
+function updateFrameOffset() {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
+  const stageHeight = viewerRef.value?.clientHeight || 852
+  const unitsPerPixel = VISIBLE_HEIGHT_UNITS / stageHeight
+  if (window.matchMedia('(min-width: 64em)').matches) {
+    // Desktop board: object centre ~210px right of stage centre.
+    frameOffset.value = { x: 210 * unitsPerPixel, y: 0, scale: 1 }
+  } else if (window.matchMedia('(min-width: 48em)').matches) {
+    // Tablet board: object lifted above the panel band (bottom 84px +
+    // min-height 340px in ProductDetailPage), framed slightly smaller
+    // so it clears both the stage top and the instruction below it.
+    frameOffset.value = { x: 0, y: 202 * unitsPerPixel, scale: 0.92 }
+  } else {
+    frameOffset.value = { x: 0, y: 0, scale: 1 }
+  }
+}
+
 // Reset orientation/zoom whenever slide 04 is (re-)activated.
 watch(
   () => props.isActive,
@@ -129,10 +154,13 @@ function onWheel(event: WheelEvent) {
 }
 
 onMounted(() => {
+  updateFrameOffset()
+  window.addEventListener('resize', updateFrameOffset)
   viewerRef.value?.addEventListener('wheel', onWheel, { passive: false })
 })
 
 onUnmounted(() => {
+  window.removeEventListener('resize', updateFrameOffset)
   viewerRef.value?.removeEventListener('wheel', onWheel)
   pointers.clear()
 })
@@ -204,6 +232,10 @@ const ViewerSceneContent = defineComponent({
   props: {
     modelPath: { type: String, required: true },
     view: { type: Object as PropType<Creation3DView>, required: true },
+    frameOffset: {
+      type: Object as PropType<{ x: number; y: number; scale: number }>,
+      required: true,
+    },
     onLoad: { type: Function as PropType<() => void>, required: true },
     onError: { type: Function as PropType<() => void>, required: true },
   },
@@ -238,6 +270,8 @@ const ViewerSceneContent = defineComponent({
     })()
 
     const { off } = useLoop().onBeforeRender(() => {
+      group.position.set(sceneProps.frameOffset.x, sceneProps.frameOffset.y, 0)
+      group.scale.setScalar(sceneProps.frameOffset.scale)
       group.rotation.x = sceneProps.view.rotationX
       group.rotation.y = sceneProps.view.rotationY
       const activeCamera = camera.activeCamera.value
@@ -293,6 +327,7 @@ const ViewerSceneContent = defineComponent({
         :key="loadAttempt"
         :model-path="modelPath"
         :view="view"
+        :frame-offset="frameOffset"
         :on-load="onModelLoad"
         :on-error="onModelError"
       />
@@ -349,23 +384,46 @@ const ViewerSceneContent = defineComponent({
   }
 }
 
+// Boarded placement (Penpot 3D slide boards): directly below the object,
+// above the carousel controls, clear of the copy panel. Mobile: centred
+// above the stage bottom clear of the counter row. Tablet: centred just
+// above the panel band (bottom 84px + min-height 340px). Desktop: under
+// the right-of-centre object (board centre x980/1440), 123px above the
+// stage bottom.
 .creation-3d-viewer__instruction {
   position: absolute;
-  top: 84px;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: calc(100% - 48px);
+  right: 24px;
+  bottom: 104px;
+  left: 24px;
   margin: 0;
-  color: $color-supporting-on-dark;
-  font-size: 0.6875rem;
+  color: $color-cream;
+  font-size: 0.625rem;
   font-weight: 500;
-  letter-spacing: 3px;
+  letter-spacing: 1px;
   line-height: 1.5;
   text-align: center;
   white-space: nowrap;
   pointer-events: none;
   text-shadow: 0 1px 12px rgba(36, 21, 9, 0.65);
   transition: opacity 0.4s ease;
+}
+
+@media (min-width: 48em) {
+  .creation-3d-viewer__instruction {
+    right: auto;
+    bottom: 436px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6875rem;
+    letter-spacing: 2px;
+  }
+}
+
+@media (min-width: 64em) {
+  .creation-3d-viewer__instruction {
+    bottom: 123px;
+    left: 68%;
+  }
 }
 
 .creation-3d-viewer.is-interacted .creation-3d-viewer__instruction {
@@ -419,12 +477,6 @@ const ViewerSceneContent = defineComponent({
 
   &:hover {
     background: $color-dark-terracotta;
-  }
-}
-
-@media (max-width: 47.999em) {
-  .creation-3d-viewer__instruction {
-    top: 64px;
   }
 }
 
