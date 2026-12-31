@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { getProductBySlug, product3DAssets, products } from '@/data/products'
 import { productSlugs } from '@/data/productSlugs'
@@ -162,5 +162,21 @@ describe('products', () => {
     }
     expect(existsSync(join(process.cwd(), 'public', product3DAssets.modelPath))).toBe(true)
     expect(existsSync(join(process.cwd(), 'public', product3DAssets.posterPath))).toBe(true)
+  })
+
+  it('prefixes 3D asset paths with the configured base URL', async () => {
+    vi.stubEnv('BASE_URL', '/cacao-atelier/')
+    vi.resetModules()
+    try {
+      const based = await import('@/data/products')
+      expect(based.product3DAssets.modelPath).toBe('/cacao-atelier/3d/toon_cat_free.glb')
+      expect(based.product3DAssets.posterPath).toBe('/cacao-atelier/3d/rubber-duck.webp')
+      expect(based.getProductBySlug('citrus-ember')?.posterPath).toBe(
+        '/cacao-atelier/3d/rubber-duck.webp',
+      )
+    } finally {
+      vi.unstubAllEnvs()
+      vi.resetModules()
+    }
   })
 })
