@@ -5,6 +5,31 @@ import { products } from '@/data/products'
 import type { Product } from '@/data/products'
 import CreationCarousel from '@/pages/creations/components/CreationCarousel.vue'
 
+// The real viewer entry mounts a TresGL canvas, which jsdom cannot run;
+// stub the lazily imported module so carousel tests only assert wiring.
+vi.mock('@/pages/creations/components/Creation3DViewer.vue', async () => {
+  const { defineComponent, h } = await import('vue')
+  return {
+    default: defineComponent({
+      name: 'Creation3DViewer',
+      props: {
+        modelPath: { type: String, default: '' },
+        posterPath: { type: String, default: '' },
+        isActive: { type: Boolean, default: false },
+      },
+      setup(props) {
+        return () =>
+          h('div', {
+            class: 'creation-3d-viewer-stub',
+            'data-poster': props.posterPath,
+            'data-model': props.modelPath,
+            'data-active': String(props.isActive),
+          })
+      },
+    }),
+  }
+})
+
 class MockImage {
   onload: (() => void) | null = null
   onerror: (() => void) | null = null
@@ -38,13 +63,23 @@ function counterText(wrapper: ReturnType<typeof mountCarousel>) {
   return wrapper.find('.creation-carousel__counter').text()
 }
 
+function stubWebGLAvailable(available: boolean) {
+  return vi
+    .spyOn(HTMLCanvasElement.prototype, 'getContext')
+    .mockImplementation((() =>
+      available ? {} : null) as typeof HTMLCanvasElement.prototype.getContext)
+}
+
 describe('CreationCarousel', () => {
   beforeEach(() => {
     vi.stubGlobal('Image', MockImage)
+    // Default: no WebGL (jsdom), so slide 04 is omitted as in prerender.
+    stubWebGLAvailable(false)
   })
 
   afterEach(() => {
     vi.unstubAllGlobals()
+    vi.restoreAllMocks()
   })
 
   it('shows the loading overlay on entry until photographs are preloaded', async () => {
@@ -198,6 +233,77 @@ describe('CreationCarousel', () => {
       expect(image.attributes('srcset')).toContain('2880w')
       expect(image.attributes('sizes')).toBe('100vw')
     }
+    wrapper.unmount()
+  })
+
+  it('omits slide 04 entirely when WebGL is unavailable', async () => {
+    const wrapper = mountCarousel()
+    await flushPromises()
+
+    expect(counterText(wrapper)).toBe('01 / 03')
+    expect(wrapper.findAll('.creation-carousel__slide')).toHaveLength(3)
+    expect(wrapper.find('.creation-3d-viewer-stub').exists()).toBe(false)
+
+    await wrapper.find('.creation-carousel__button--next').trigger('click')
+    await wrapper.find('.creation-carousel__button--next').trigger('click')
+    expect(counterText(wrapper)).toBe('03 / 03')
+    expect(wrapper.find('.creation-carousel__button--next').attributes('disabled')).toBeDefined()
+    wrapper.unmount()
+  })
+
+  it('adds slide 04 with the data-wired poster and mounts the viewer only on entry when WebGL is available', async () => {
+    stubWebGLAvailable(true)
+    const wrapper = mountCarousel()
+    await flushPromises()
+
+    expect(counterText(wrapper)).toBe('01 / 04')
+    expect(wrapper.findAll('.creation-carousel__slide')).toHaveLength(4)
+
+    // Viewer entry is lazy: not mounted until slide 04 is entered.
+    expect(wrapper.find('.creation-3d-viewer-stub').exists()).toBe(false)
+
+    await wrapper.find('.creation-carousel__button--next').trigger('click')
+    await wrapper.find('.creation-carousel__button--next').trigger('click')
+    expect(wrapper.find('.creation-3d-viewer-stub').exists()).toBe(false)
+
+    await wrapper.find('.creation-carousel__button--next').trigger('click')
+    await flushPromises()
+
+    expect(counterText(wrapper)).toBe('04 / 04')
+    expect(wrapper.find('.creation-carousel__live').text()).toBe('Slide 4 of 4')
+    expect(wrapper.find('.creation-carousel__button--next').attributes('disabled')).toBeDefined()
+
+    const viewer = wrapper.find('.creation-3d-viewer-stub')
+    expect(viewer.exists()).toBe(true)
+    expect(viewer.attributes('data-poster')).toBe(raspberryNoir?.posterPath)
+    expect(viewer.attributes('data-model')).toBe(raspberryNoir?.modelPath)
+    expect(viewer.attributes('data-active')).toBe('true')
+    wrapper.unmount()
+  })
+
+  it('disables carousel swipe on slide 04 so the viewer owns touch gestures', async () => {
+    stubWebGLAvailable(true)
+    const wrapper = mountCarousel()
+    await flushPromises()
+
+    await wrapper.find('.creation-carousel__button--next').trigger('click')
+    await wrapper.find('.creation-carousel__button--next').trigger('click')
+    await wrapper.find('.creation-carousel__button--next').trigger('click')
+    await flushPromises()
+    expect(counterText(wrapper)).toBe('04 / 04')
+
+    const region = wrapper.find('.creation-carousel')
+    const start = new Event('touchstart')
+    Object.defineProperty(start, 'changedTouches', { value: [{ clientX: 300 }] })
+    region.element.dispatchEvent(start)
+    const end = new Event('touchend')
+    Object.defineProperty(end, 'changedTouches', { value: [{ clientX: 100 }] })
+    region.element.dispatchEvent(end)
+
+    // PREV remains tap-only and still works from slide 04.
+    expect(counterText(wrapper)).toBe('04 / 04')
+    await wrapper.find('.creation-carousel__button--prev').trigger('click')
+    expect(counterText(wrapper)).toBe('03 / 04')
     wrapper.unmount()
   })
 })

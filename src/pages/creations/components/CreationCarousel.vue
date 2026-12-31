@@ -1,9 +1,30 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import type { Component } from 'vue'
 
 import type { Product, ProductImage } from '@/data/products'
 import { markImageLoaded, revealLoadedImages } from '@/composables/useBlurUp'
 import { usePrefersReducedMotion } from '@/composables/usePrefersReducedMotion'
+import { isWebGLAvailable } from '@/composables/useWebGLSupport'
+
+// Lazily loaded (3D-01): the viewer module — and with it TresJS/Three —
+// is only imported on the client after slide 04 is first entered, so no
+// 3D code executes during SSG prerender and non-3D routes never
+// download it. If the import fails the poster fallback stays in place.
+const loaded3DViewer = ref<Component | null>(null)
+let viewerLoadPromise: Promise<void> | null = null
+
+function load3DViewer(): Promise<void> {
+  if (loaded3DViewer.value) return Promise.resolve()
+  viewerLoadPromise ??= import('./Creation3DViewer.vue')
+    .then((module) => {
+      loaded3DViewer.value = module.default
+    })
+    .catch(() => {
+      viewerLoadPromise = null
+    })
+  return viewerLoadPromise
+}
 
 const props = defineProps<{
   product: Product
@@ -14,11 +35,26 @@ interface CarouselSlide {
   image: ProductImage
 }
 
+// Detected after mount on the client only (3D-01), so prerendered HTML and
+// no-WebGL visitors never get slide 04 and the counter stays at / 03.
+const isWebGLSupported = ref(false)
+
 const slides = computed<CarouselSlide[]>(() => [
   { key: 'main', image: props.product.images.main },
   { key: 'additional', image: props.product.images.additional },
   { key: 'macro', image: props.product.images.macro },
 ])
+
+const threeDSlideIndex = computed(() => slides.value.length)
+// Unsupported/uninitialised 3D (no WebGL, or no model/poster in data)
+// omits slide 04 entirely, leaving the / 03 counter.
+const has3DSlide = computed(
+  () =>
+    props.product.has3D &&
+    isWebGLSupported.value &&
+    Boolean(props.product.modelPath) &&
+    Boolean(props.product.posterPath),
+)
 
 const activeIndex = ref(0)
 const isLoading = ref(true)
@@ -30,11 +66,14 @@ const retryAttempts = ref(0)
 const touchStartX = ref<number | null>(null)
 const carouselRef = ref<HTMLElement | null>(null)
 
-const totalSlides = computed(() => slides.value.length)
+const totalSlides = computed(() => slides.value.length + (has3DSlide.value ? 1 : 0))
 const isFirstSlide = computed(() => activeIndex.value === 0)
 const isLastSlide = computed(() => activeIndex.value === totalSlides.value - 1)
+const is3DSlideActive = computed(
+  () => has3DSlide.value && activeIndex.value === threeDSlideIndex.value,
+)
 const loadingProgress = computed(() =>
-  totalSlides.value > 0 ? Math.round((loadedCount.value / totalSlides.value) * 100) : 100,
+  slides.value.length > 0 ? Math.round((loadedCount.value / slides.value.length) * 100) : 100,
 )
 const slideProgress = computed(() =>
   totalSlides.value > 0 ? ((activeIndex.value + 1) / totalSlides.value) * 100 : 100,
@@ -132,6 +171,15 @@ function nextSlide() {
 }
 
 function onKeydown(event: KeyboardEvent) {
+  // On slide 04 the focused viewer owns the arrow keys (rotate); the
+  // carousel only navigates when focus is in the region but outside it.
+  if (
+    is3DSlideActive.value &&
+    event.target instanceof Element &&
+    event.target.closest('.creation-3d-viewer')
+  ) {
+    return
+  }
   if (event.key === 'ArrowLeft') {
     event.preventDefault()
     previousSlide()
@@ -142,11 +190,15 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 function onTouchStart(event: TouchEvent) {
+  // Gesture arbitration (3D-02): on slide 04 the viewer owns touch
+  // drag/pinch; carousel swipe is disabled there.
+  if (is3DSlideActive.value) return
   if (event.target instanceof Element && event.target.closest('button')) return
   touchStartX.value = event.changedTouches[0]?.clientX ?? null
 }
 
 function onTouchEnd(event: TouchEvent) {
+  if (is3DSlideActive.value) return
   const startX = touchStartX.value
   touchStartX.value = null
   if (startX === null) return
@@ -164,7 +216,14 @@ function slideClass(index: number): string {
   return index < activeIndex.value ? 'is-before' : 'is-after'
 }
 
+watch(activeIndex, (index) => {
+  if (index === threeDSlideIndex.value) void load3DViewer()
+})
+
 onMounted(() => {
+  // Behind the loading overlay, so the counter settling on / 04 for
+  // WebGL-capable browsers is never seen mid-hydration.
+  isWebGLSupported.value = isWebGLAvailable()
   revealLoadedImages(carouselRef.value)
   void preloadAll()
 })
@@ -201,9 +260,26 @@ onMounted(() => {
           @error="onImageError(index)"
         />
       </div>
+      <div
+        v-if="has3DSlide"
+        class="creation-carousel__slide"
+        :class="slideClass(threeDSlideIndex)"
+        :aria-hidden="activeIndex !== threeDSlideIndex"
+      >
+        <component
+          :is="loaded3DViewer"
+          v-if="loaded3DViewer && product.posterPath && product.modelPath"
+          :model-path="product.modelPath"
+          :poster-path="product.posterPath"
+          :is-active="is3DSlideActive"
+        />
+      </div>
     </div>
 
-    <div v-if="failedSlides.has(activeIndex)" class="creation-carousel__failure">
+    <div
+      v-if="!is3DSlideActive && failedSlides.has(activeIndex)"
+      class="creation-carousel__failure"
+    >
       <p class="creation-carousel__failure-message">MEDIA COULD NOT LOAD</p>
       <button class="creation-carousel__retry" type="button" @click="retryFailed">TRY AGAIN</button>
     </div>
