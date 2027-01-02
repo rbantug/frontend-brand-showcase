@@ -58,6 +58,10 @@ export default defineConfig({
         ...new Set([
           ...paths.filter((path) => !path.includes(':') && !path.includes('*')),
           ...productSlugs.map((slug) => `/creations/${slug}`),
+          // Prerender the shared 404 view; scripts/copy-404.mjs promotes
+          // dist/404/index.html to the root dist/404.html that
+          // Cloudflare Pages serves with HTTP 404 for unknown paths.
+          '/404',
         ]),
       ]
     },

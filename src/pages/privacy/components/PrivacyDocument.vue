@@ -55,23 +55,22 @@ function onBackToTop(event: MouseEvent) {
       <h3 class="privacy-section__subheading">
         2.2 Technical Information Processed by Our Hosting Provider
       </h3>
-      <p>This website is hosted using GitHub Pages.</p>
+      <p>This website is hosted using Cloudflare Pages.</p>
       <p>
-        According to GitHub's official documentation, when someone visits a GitHub Pages website,
-        GitHub logs and stores the visitor's IP address for security purposes, regardless of whether
-        the visitor is signed in to GitHub.
+        According to Cloudflare's official documentation, when someone visits a website hosted by
+        Cloudflare, Cloudflare logs and stores the visitor's IP address for security purposes,
+        regardless of whether the visitor has a Cloudflare account.
       </p>
       <p>
-        This IP-address logging is performed by GitHub as the website's hosting provider. Cacao
+        This IP-address logging is performed by Cloudflare as the website's hosting provider. Cacao
         Atelier does not operate a separate visitor-log collection system or use visitor IP
         addresses for its own analytics or behavioural tracking.
       </p>
       <p>
-        For further information about how GitHub processes technical information, please refer to
-        <a
-          class="privacy-document__link"
-          href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
-          >GitHub's Privacy Statement</a
+        For further information about how Cloudflare processes technical information, please refer
+        to
+        <a class="privacy-document__link" href="https://www.cloudflare.com/privacypolicy/"
+          >Cloudflare's Privacy Policy</a
         >.
       </p>
 
@@ -189,7 +188,7 @@ function onBackToTop(event: MouseEvent) {
         responsibly.
       </p>
       <p>
-        The providers currently connected to this website are GitHub Pages (website hosting) and
+        The providers currently connected to this website are Cloudflare Pages (website hosting) and
         HubSpot (contact-form submission processing).
       </p>
     </section>
@@ -197,8 +196,8 @@ function onBackToTop(event: MouseEvent) {
     <section id="international-data-transfers" class="privacy-section">
       <h2 class="privacy-section__heading" tabindex="-1">06. International Data Transfers</h2>
       <p>
-        Some third-party service providers, including HubSpot, may process or store information
-        outside the Philippines.
+        Some third-party service providers, including HubSpot and Cloudflare, may process or store
+        information outside the Philippines.
       </p>
       <p>
         Where personal information is transferred internationally, appropriate safeguards are
@@ -312,8 +311,8 @@ function onBackToTop(event: MouseEvent) {
       </p>
       <p>
         The six-month retention guideline applies only to enquiry information. It does not apply to
-        visitor IP-address logs maintained by GitHub. The retention and handling of those logs are
-        governed by GitHub's own policies and practices.
+        visitor IP-address logs maintained by Cloudflare. The retention and handling of those logs
+        are governed by Cloudflare's own policies and practices.
       </p>
     </section>
 

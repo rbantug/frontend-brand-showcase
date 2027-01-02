@@ -11,7 +11,7 @@
 ## Authority & precedence
 
 1. **Penpot hi-fi boards** (`Cacao Atelier - Design`) — visual source of truth for design-to-code.
-2. **Major-discrepancy override:** where Penpot boards materially conflict with the *final* implementation handoff files (`cacao-atelier-implementation-handoff.md`, `-routes.md`, `-assets-boards.md`), the Technical Implementation Plan (especially owner decisions §§12–14), or the latest Decision Log decisions (§§116–123), those newer documents win — flag the discrepancy instead of silently resolving it.
+2. **Major-discrepancy override:** where Penpot boards materially conflict with the _final_ implementation handoff files (`cacao-atelier-implementation-handoff.md`, `-routes.md`, `-assets-boards.md`), the Technical Implementation Plan (especially owner decisions §§12–14), or the latest Decision Log decisions (§§116–123), those newer documents win — flag the discrepancy instead of silently resolving it.
 3. **Older design files** (`cacao-atelier-design-handoff-revised.md`, AI Penpot design plan, Stage 1 Creations, original route handoffs, Stage 6 Parts I–V snapshots) are historical context. Use them only as verbatim-copy sources where not superseded. Do not resurrect superseded items: Bodoni Moda, 3D for four flavours, unknown-slug link to `/creations`, analytics events, wireframe colours (e.g. Contact email `#9E5A38`), halftone gradient, "(wording proposed)" small print, edge-cropped 404 numerals.
 4. **Guardrail:** copy is verbatim from Penpot boards / route copy sources. Never invent copy, claims, features, files, or behaviour. Items marked TBD/env-config are deliberately undecided — implement the specified placeholder behaviour.
 
@@ -26,11 +26,11 @@ Owner decisions that supersede the handoffs and are recorded here:
 
 ### Completed — do not re-implement
 
-| Phase | Tickets | Evidence |
-|---|---|---|
-| Phase 1 — Foundation | SETUP-01…06 | Scaffold, vite-ssg, SCSS architecture, lint/format, Vitest + Vue Test Utils, Playwright (Chromium smoke test) |
-| Phase 2 — App architecture | APP-01…05 | Folder structure, app shell, all routes + catch-all 404, centralized product data (`src/data/products.ts`), vite-ssg prerendering of all six `/creations/:slug` routes (nested output) |
-| Phase 3 — SEO | SEO-01…04 | Unhead metadata (`usePageMetadata`), canonical/Open Graph/Twitter from `VITE_SITE_URL`, generated `sitemap.xml` + `robots.txt`, Organization/Product JSON-LD (no fabricated prices/ratings) |
+| Phase                      | Tickets     | Evidence                                                                                                                                                                                    |
+| -------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Phase 1 — Foundation       | SETUP-01…06 | Scaffold, vite-ssg, SCSS architecture, lint/format, Vitest + Vue Test Utils, Playwright (Chromium smoke test)                                                                               |
+| Phase 2 — App architecture | APP-01…05   | Folder structure, app shell, all routes + catch-all 404, centralized product data (`src/data/products.ts`), vite-ssg prerendering of all six `/creations/:slug` routes (nested output)      |
+| Phase 3 — SEO              | SEO-01…04   | Unhead metadata (`usePageMetadata`), canonical/Open Graph/Twitter from `VITE_SITE_URL`, generated `sitemap.xml` + `robots.txt`, Organization/Product JSON-LD (no fabricated prices/ratings) |
 
 Verified 2026-12-28: `vue-tsc` clean; Vitest 5 files / 32 tests passing (App shell, site URL, SEO routes/files, structured data). Existing `dist/` from a prior production build contains all content routes plus `sitemap.xml`/`robots.txt` (no `404.html` yet — see DEPLOY-01).
 
@@ -63,15 +63,15 @@ public/3d/
 
 ### Repo mapping decisions (existing code wins over handoff's proposed paths)
 
-| Handoff concept | This repo |
-|---|---|
-| Views | `src/pages/{home,creations,contact,privacy}`, `src/pages/NotFoundPage.vue` |
-| Home section components | `src/pages/home/components/` (page-specific per `AGENTS.md`) |
+| Handoff concept                   | This repo                                                                                                                    |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Views                             | `src/pages/{home,creations,contact,privacy}`, `src/pages/NotFoundPage.vue`                                                   |
+| Home section components           | `src/pages/home/components/` (page-specific per `AGENTS.md`)                                                                 |
 | AppHeader / AppFooter / MobileNav | `src/components/layout/SiteHeader.vue` / `SiteFooter.vue` (+ `theme="dark"` on header for 404), `src/components/navigation/` |
-| `data/creations.ts` | `src/data/products.ts` (existing name/identity, schema upgraded by APP-06) |
-| `styles/` tokens | Existing `src/assets/scss/` (`_variables.scss`, `_mixins.scss`, `_functions.scss`, `_resets.scss`, `global.scss`) |
-| Photographs | `src/assets/images/…` as above |
-| Fonts (when supplied) | `src/assets/fonts/*.woff2` + `@font-face` (`font-display: swap`) |
+| `data/creations.ts`               | `src/data/products.ts` (existing name/identity, schema upgraded by APP-06)                                                   |
+| `styles/` tokens                  | Existing `src/assets/scss/` (`_variables.scss`, `_mixins.scss`, `_functions.scss`, `_resets.scss`, `global.scss`)            |
+| Photographs                       | `src/assets/images/…` as above                                                                                               |
+| Fonts (when supplied)             | `src/assets/fonts/*.woff2` + `@font-face` (`font-display: swap`)                                                             |
 
 ### Prerequisites / owner-supplied inputs (not blockers for UI-01A)
 
@@ -91,6 +91,7 @@ General rules for UI-01A…UI-03: implement from the Penpot hi-fi boards at 1440
 **Objective:** Make the approved design system available in code and restyle the shell to the handoff.
 
 **Scope:**
+
 - SCSS tokens in `src/assets/scss/_variables.scss` (+ mixins/functions as needed): 14 colours (Ivory/Cream `#F5EEE2`, Rose `#E8D5D0`, Deep Cocoa `#241509`, Espresso `#3B2417`, Cocoa `#4A2E1E`, Muted on Light `#6B584A`, Muted on Rose `#5E423A`, Supporting on Dark `#E8D9C8`, Terracotta `#C07A5B`, Ivory Image `#E9E0D1`, Rose Image `#D8C0BC`, Ivory Field Stroke `#D9CDBB`, Rose Field Stroke `#C4A8A2`; implementation-only dark terracotta `#9E5A38`, logo tan `#9A7A5E`), type scale (Cormorant Garamond Display 88/600 lh1.08, Section 72/500, Section 52/500, Card 32/600, Card 22/600; Inter Body 20/18, Descriptor 16/14, Button 18/500), spacing 8/16/24/32/48/64/96, sharp radii (exceptions: slug mobile nav buttons 2px, media-failure retry 4px), no shadows.
 - Self-hosted `@font-face` for the six font files above (skip any family until its files are supplied; never use a CDN).
 - `SiteHeader`: light theme default (A2 lockup, Creations/Contact nav, hairline); `theme="dark"` only on 404 (Ivory artwork/nav, tan divider retained, no hairline, `position: static`); mobile wordmark + hamburger (≥44×44 invisible target) with non-modal disclosure MobileNav (`aria-expanded`/`aria-controls`; outside press, Escape+focus-return, link activation, and resize ≥768 close; no focus trap).
@@ -294,7 +295,7 @@ Copy sources (verbatim): `cacao-atelier-handoff-contact-page.md` (intro, fields 
 
 # Phase 8 — Shared 404 (route behaviour, built with UI-03/DEPLOY-01)
 
-No separate build ticket: the shared 404 view is delivered by UI-03 (unknown slug), router catch-all (already routed to `NotFoundPage.vue`), UI-00 dark header/no-footer shell, and DEPLOY-01 (`404.html` emission). Spec (routes §6 / Stage 6 Part V): Deep Cocoa throughout; dark static header; **no footer**; three separate solid-Ivory Cormorant 400 numerals (line-height 1) absolutely positioned in a full-bleed clipped region (heights 404/430/330 at 1440/768/375; sizes/positions per routes §6 — tune glyph tops in QA); 3px Terracotta divider full container width; copy column 520/560/327 (eyebrow Inter 14/600 Rose `A LITTLE DETOUR`; heading Cormorant 600 52/40/32 `A missing piece in the collection.`; description Inter 18/1.6 Supporting `This page seems to be elsewhere. Let's take you back to something worth discovering.`; single link `BACK TO HOME →` to `/`, Ivory underlined, hover Terracotta `#C07A5B`, ≥44px hit height, arrow `aria-hidden`). Semantics: DOM copy-first (hidden H1 `404 — Page Not Found`, visible heading as H2 — flag in PR), artwork `aria-hidden`, no forced focus, skip link retained. Numeral entrance behind one flag (default on, off under reduced-motion; keep-vs-static decided in visual QA). Unhead: title `Page Not Found — Cacao Atelier`, `noindex`, no canonical, no OG image. One shared view for GitHub Pages `404.html` (real HTTP 404, URL preserved) and the router catch-all; recovery scrolls to top.
+No separate build ticket: the shared 404 view is delivered by UI-03 (unknown slug), router catch-all (already routed to `NotFoundPage.vue`), UI-00 dark header/no-footer shell, and DEPLOY-01 (`404.html` emission). Spec (routes §6 / Stage 6 Part V): Deep Cocoa throughout; dark static header; **no footer**; three separate solid-Ivory Cormorant 400 numerals (line-height 1) absolutely positioned in a full-bleed clipped region (heights 404/430/330 at 1440/768/375; sizes/positions per routes §6 — tune glyph tops in QA); 3px Terracotta divider full container width; copy column 520/560/327 (eyebrow Inter 14/600 Rose `A LITTLE DETOUR`; heading Cormorant 600 52/40/32 `A missing piece in the collection.`; description Inter 18/1.6 Supporting `This page seems to be elsewhere. Let's take you back to something worth discovering.`; single link `BACK TO HOME →` to `/`, Ivory underlined, hover Terracotta `#C07A5B`, ≥44px hit height, arrow `aria-hidden`). Semantics: DOM copy-first (hidden H1 `404 — Page Not Found`, visible heading as H2 — flag in PR), artwork `aria-hidden`, no forced focus, skip link retained. Numeral entrance behind one flag (default on, off under reduced-motion; keep-vs-static decided in visual QA). Unhead: title `Page Not Found — Cacao Atelier`, `noindex`, no canonical, no OG image. One shared view for Cloudflare Pages `404.html` (real HTTP 404, URL preserved) and the router catch-all; recovery scrolls to top.
 
 ---
 
@@ -312,7 +313,7 @@ Testing runs alongside implementation, not only at the end. Existing foundation:
 
 ## TEST-03: E2E routing & 404 hosting matrix
 
-**Acceptance:** navigation and direct loads for `/`, `/creations`, all six `/creations/<slug>`, `/contact`, `/privacy`; unknown URL/path + unknown slug direct, refresh, in-app, Back/Forward, recovery to `/` with URL preserved pre-recovery; **actual HTTP 404** verified against a GitHub-Pages-like static preview and the deployed site (dev-server fallback proves nothing). **Dependency:** UI-02, UI-03, PRIV-01, DEPLOY-01 for the deployed check.
+**Acceptance:** navigation and direct loads for `/`, `/creations`, all six `/creations/<slug>`, `/contact`, `/privacy`; unknown URL/path + unknown slug direct, refresh, in-app, Back/Forward, recovery to `/` with URL preserved pre-recovery; **actual HTTP 404** verified against a Cloudflare-Pages-like static preview and the deployed site (dev-server fallback proves nothing). **Dependency:** UI-02, UI-03, PRIV-01, DEPLOY-01 for the deployed check.
 
 ## TEST-04: SSG & SEO verification
 
@@ -332,17 +333,17 @@ Testing runs alongside implementation, not only at the end. Existing foundation:
 
 # Phase 10 — Deployment
 
-## DEPLOY-01: GitHub Pages configuration
+## DEPLOY-01: Cloudflare Pages configuration
 
-**Scope:** Vite `base` + Vue Router base for the deployment target (custom domain vs project subpath — owner decision at launch); all asset URLs base-safe; root `404.html` emission mechanism (vite-ssg multi-page/entry if supported by the pinned version, otherwise post-build app-shell copy) so GitHub Pages serves **HTTP 404** with the same app/view; GitHub Actions workflow (explicit approval to add `.github/workflows/`); favicon/OG only as decided at launch (404: no OG image ever).
+**Scope:** Vite `base` + Vue Router base for the deployment target (owner decision 2027-01-02: **Cloudflare Pages** at the root of a `pages.dev` subdomain or custom domain, so base `/`); all asset URLs base-safe; root `404.html` emission (prerendered `/404` route promoted to `dist/404.html` by `scripts/copy-404.mjs`) so Cloudflare Pages serves **HTTP 404** with the same app/view; deploy via Cloudflare Pages Git integration (build command `pnpm run build`, output `dist`; env vars injected via dashboard/Doppler) — no GitHub Actions workflow; favicon/OG only as decided at launch (404: no OG image ever). Privacy hosting copy revised to Cloudflare Pages in §§02.2/05/06/09 following the owner decision (PRIV-02 follow-up, sourced from Cloudflare's published Privacy Policy).
 
-**Acceptance:** production build succeeds locally; generated assets resolve under the configured base; direct navigation + refresh of nested routes and unknown URLs behave per TEST-03 against a Pages-like preview.
+**Acceptance:** production build succeeds locally; generated assets resolve under the configured base; direct navigation + refresh of nested routes and unknown URLs behave per TEST-03 against a Cloudflare-Pages-like preview.
 
 **Dependency:** APP-05 (done).
 
 ## DEPLOY-02: Deploy
 
-**Scope:** publish to GitHub Pages with launch env set (`VITE_SITE_URL`, HubSpot IDs per CRM-01). HTTPS via Pages. No invented domain in code or docs.
+**Scope:** publish to Cloudflare Pages with launch env set (`VITE_SITE_URL`, HubSpot IDs per CRM-01). HTTPS via Cloudflare. No invented domain in code or docs.
 
 **Acceptance:** deployment completes; site reachable over HTTPS.
 
@@ -375,4 +376,4 @@ Testing runs alongside implementation, not only at the end. Existing foundation:
 
 # Completion definition
 
-The project is complete when: all public routes (`/`, `/creations`, six `/creations/:slug`, `/contact`, `/privacy`, shared 404) match the Penpot hi-fi design at all breakpoints with verbatim copy; both designated 3D experiences work with poster fallback and graceful omission without WebGL; static HTML (+ root `404.html`) is generated for every route and verified in the deployed site with correct HTTP statuses; SEO metadata/sitemap/robots/JSON-LD are verified in deployed HTML; Contact submissions are recorded in HubSpot via the env-configured form; Privacy statements match actual handling; unit/component/E2E/visual/a11y suites pass with zero critical/high findings; and the site is live on GitHub Pages.
+The project is complete when: all public routes (`/`, `/creations`, six `/creations/:slug`, `/contact`, `/privacy`, shared 404) match the Penpot hi-fi design at all breakpoints with verbatim copy; both designated 3D experiences work with poster fallback and graceful omission without WebGL; static HTML (+ root `404.html`) is generated for every route and verified in the deployed site with correct HTTP statuses; SEO metadata/sitemap/robots/JSON-LD are verified in deployed HTML; Contact submissions are recorded in HubSpot via the env-configured form; Privacy statements match actual handling; unit/component/E2E/visual/a11y suites pass with zero critical/high findings; and the site is live on Cloudflare Pages.
