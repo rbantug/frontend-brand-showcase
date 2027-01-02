@@ -80,13 +80,22 @@ export interface Product {
 }
 
 /**
+ * Prefix a public-asset path with the deployment base so 3D URLs stay
+ * correct under a subpath deploy (3D-03; full base wiring is DEPLOY-01).
+ */
+function withBase(path: string): string {
+  const base = import.meta.env?.BASE_URL || '/'
+  return `${base.replace(/\/$/, '')}/${path}`
+}
+
+/**
  * Shipped final 3D assets (owner decision, 2026-12-28): one shared GLB + PNG
  * poster pair serves both 3D flavours. Flavour-specific files can replace
  * these per product without changing the viewer.
  */
 export const product3DAssets = {
-  modelPath: '/3d/toon_cat_free.glb',
-  posterPath: '/3d/rubber-duck.webp',
+  modelPath: withBase('3d/toon_cat_free.glb'),
+  posterPath: withBase('3d/rubber-duck.webp'),
 }
 
 export const products: Product[] = [

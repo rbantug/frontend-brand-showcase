@@ -173,12 +173,14 @@ onMounted(() => {
   font-size: 1.375rem;
 }
 
+// Darkened from boarded terracotta for AA contrast (axe TEST-06):
+// muted-on-rose passes on both rose and ivory grounds, terracotta does not.
 .creation-gallery-item__pair {
   margin-top: 13px;
   font-size: 0.6875rem;
   font-weight: 500;
   line-height: 1.2;
-  color: $color-terracotta;
+  color: $color-muted-on-rose;
 }
 
 .creation-gallery-item--card .creation-gallery-item__pair {
