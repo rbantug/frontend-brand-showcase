@@ -26,7 +26,9 @@ export function usePageMetadata({
 
   const head = computed(() => {
     const indexable = !toValue(noIndex)
-    const socialImage = image && toValue(image)
+    // Default social image (owner decision): hero-derived OG JPEG.
+    // The 404 view is noIndex, so it stays imageless per spec.
+    const socialImage = (image && toValue(image)) || '/og-image.jpg'
 
     return {
       title: pageTitle,
@@ -39,7 +41,10 @@ export function usePageMetadata({
               { property: 'og:url', content: canonicalUrl },
               { property: 'og:type', content: 'website' },
               { property: 'og:site_name', content: siteName },
-              { name: 'twitter:card', content: 'summary' },
+              {
+                name: 'twitter:card',
+                content: socialImage ? 'summary_large_image' : 'summary',
+              },
               { name: 'twitter:title', content: pageTitle },
               { name: 'twitter:description', content: () => toValue(description) },
               ...(socialImage

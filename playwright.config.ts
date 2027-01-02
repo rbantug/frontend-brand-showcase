@@ -10,7 +10,7 @@ export default defineConfig({
 
   use: {
     ...devices['Desktop Chrome'],
-    baseURL: 'http://localhost:5173',
+    baseURL: 'http://localhost:4173',
     trace: 'on-first-retry',
   },
 
@@ -19,11 +19,22 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'] },
+    },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'] },
+    },
   ],
 
+  // Audit the production build (no dev-tools overlay noise), matching
+  // the Pages-like preview semantics required by TEST-03/TEST-06.
   webServer: {
-    command: 'pnpm dev --host 0.0.0.0',
-    url: 'http://localhost:5173',
+    command: 'pnpm run build-only && pnpm exec vite preview --port 4173 --strictPort',
+    url: 'http://localhost:4173',
     reuseExistingServer: !process.env.CI,
+    timeout: 240000,
   },
 })
